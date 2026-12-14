@@ -1,0 +1,6941 @@
+[
+ {
+  "id": 1,
+  "ts": "1.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Options A, C, D (execute all tools, fallback model, store all history) are strawmen; trivially B."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "ts": "5.3",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide (2.2/5.3) places transient-failure retry inside the subagent (local recovery) and has the coordinator act on structured error context; the key/explanation make the orchestrator the retrier and never mention structured error propagation."
+   },
+   {
+    "type": "give_away",
+    "detail": "C and D (self-diagnose via prompt, switch provider) are weak strawmen."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation frames a hard max-iteration limit as the required production mechanism; guide lists 'arbitrary iteration caps as the primary stopping mechanism' as an anti-pattern (stop_reason end_turn is primary; cap is only a safety backstop). Q62 teaches this correctly."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Overlaps Q62 (iteration cap characterization), which is the guide-aligned version."
+   },
+   {
+    "type": "give_away",
+    "detail": "A (run indefinitely) and D (switch model mid-loop) are strawmen."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt-injection / trust boundaries are not in any task statement of the guide."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Same concept as Q82 and Q94."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "'Minimal footprint' is a named-principle recall item not in the guide; pure definition trivia."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "ts": "5.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation lists 'confidence below threshold' as a valid escalation trigger; guide 5.2 says self-reported confidence is an unreliable escalation proxy. Guide triggers are: explicit customer request for a human, policy exception/gap, inability to make progress."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, B, D (latency >3s, >5 tool calls, informal language) are absurd."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "ts": "1.3",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of Q68 (parallel subagents for independent subtopics); Q68 is the stronger, guide-specific version (multiple Task calls in one response)."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "ts": "5.4",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 9,
+  "ts": "2.3",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "C ('cannot call any tools') and D ('no system prompt') are absurd."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Overlaps Q1 and Q14 (orchestrator vs subagent role definitions)."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Generic logging/tracing best practice; no task statement covers observability tooling (guide only mentions coordinator routing for observability, 1.2)."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Definition recall of the 'evaluator-optimiser' pattern name, which the guide never uses; nearest content (1.2 iterative refinement, 4.6 independent review) isn't tested by this stem."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, C, D are unrelated definitions."
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "ts": "1.6",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 13,
+  "ts": "5.6",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 14,
+  "ts": "1.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of Q1 (orchestrator role) and Q9."
+   },
+   {
+    "type": "give_away",
+    "detail": "A (Opus/Haiku split) and C (unlimited recursive spawning) are strawmen."
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Framed around API rate limiting (RATE_LIMITED), which is on the out-of-scope list; recast as a generic transient error (timeout / service unavailable) with errorCategory/isRetryable metadata as in 2.2."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Overlaps Q93 (rate-limited tool error)."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Key B is the longest, most hedged option; A/C/D are clearly inadequate."
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Runtime permission-claim / trust-hierarchy safety behaviour is not in the guide; also confusing since in the SDK the orchestrator's prompt IS the subagent's user turn."
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Horizontal scaling, stateless workers, Redis, pod restarts = hosting/infrastructure, out of scope."
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Trivial: only A is a retrieval tool for live data; tests nothing in the guide."
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Temperature/sampling is not in the guide (model-internals adjacent); key is contestable — guide attributes inconsistent output to vague instructions and fixes it with explicit criteria/few-shot (4.1/4.2)."
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Model routing for token cost is a pricing/model-comparison topic, both out of scope; no task statement covers it."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Definition trivia ('map-reduce'); A, C, D are nonsense definitions."
+   },
+   {
+    "type": "out_of_scope",
+    "detail": "Pattern-name recall not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Generic memory-type recall centred on vector stores (embedding/vector DB topics out of scope); guide's persistence content (scratchpad files, manifests, 5.4) isn't tested."
+   },
+   {
+    "type": "give_away",
+    "detail": "D (model weights) and C are strawmen."
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "ts": "1.6",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A ('Always'), C, D (>20 steps) are strawmen; B is the only hedged option."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "ts": "5.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Key includes 'whenever confidence is below an acceptable threshold' as a gate trigger without calibration; guide 5.2 says self-reported confidence is an unreliable escalation proxy (5.5 only endorses confidence calibrated on labeled validation sets)."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, C (random gates), D are strawmen."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, B, D are clearly inferior; minor."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "ts": "2.1",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "ts": "2.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "ts": "5.1",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "ts": "5.1",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "ts": "2.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "ts": "4.5",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "ts": "2.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "ts": "1.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "ts": "1.4",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Requirement is preview AND explicit user confirmation. D binds execution to a preview but the agent can still call preview then execute without asking the user; B (orchestration layer intercepts annotated calls and prompts the user) is a programmatic interception gate of the kind the guide endorses (1.4/1.5) and does guarantee user confirmation. B and D are both defensible; consider combining them in the key or rewording the requirement."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Dismisses B as mere 'orchestration infrastructure' although programmatic interception is exactly what the guide recommends, and claims D enforces user confirmation, which it does not."
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "D (return errors with retryable flag + error type) matches the guide's 2.2 knowledge bullet almost verbatim ('returning structured metadata prevents wasted retry attempts'; isRetryable boolean). C (local retry for transient, immediate return for syntax errors) is also guide-endorsed local recovery. Both defensible."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation dismisses D as 'relying on the agent to interpret a flag', contradicting the guide's explicit recommendation of isRetryable/errorCategory metadata."
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "General conversational clarification about conflicting user preferences (investment advice); no task statement covers it. Guide's 5.2 ambiguity content is about multiple customer matches and policy gaps."
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 54,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "D (summarise dropped messages and prepend a running summary while the last 25 pairs stay verbatim) is effectively the same hybrid as A; the explanation mischaracterises D as 'full per-turn summarization'. Also, guide 5.1 warns that progressive summarisation loses numbers/dates and recommends a persistent case-facts block, which neither option mentions."
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 56,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Trivial: system prompt vs env vars/first assistant message; no task statement tests where to put tone guidelines."
+   },
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Response-opening style is not in the guide; temperature/prefill are not syllabus topics."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Key relies on assistant prefill, which is incompatible with extended thinking and is not supported on some recent Claude models; presenting it as 'most effective' over system-prompt instructions is contestable."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Injecting webhook events into a chat is not covered by any task statement; A (system prompt) vs D is debatable with no guide basis."
+   }
+  ]
+ },
+ {
+  "id": 59,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Clarifying-question vs stated-assumption UX trade-off is not in the guide."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of Q60."
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Same UX topic, not in the guide."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of Q59."
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "ts": "1.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of Q49 (stop_reason vs parsing natural-language completion phrases); keep one."
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "ts": "1.1",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 63,
+  "ts": "1.1",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 64,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 65,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 66,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 67,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 68,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 69,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 70,
+  "ts": "1.5",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 71,
+  "ts": "1.5",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 72,
+  "ts": "5.1",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 73,
+  "ts": "1.6",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 74,
+  "ts": "1.6",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 75,
+  "ts": "1.7",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 76,
+  "ts": "1.7",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 77,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A (price/version), C, D are absurd; pure recall of the API tool definition fields."
+   }
+  ]
+ },
+ {
+  "id": 78,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A (null) and D (crash the agent) are strawmen."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Same concept as Q98, which is the scenario-based, guide-aligned version (errorCategory/isRetryable)."
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "MCP host/client/server protocol architecture is not a task statement (2.4 covers configuration/scoping, not protocol internals)."
+   },
+   {
+    "type": "give_away",
+    "detail": "C and D are absurd."
+   }
+  ]
+ },
+ {
+  "id": 80,
+  "ts": "2.3",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "'MCP tool scoping' is not a named MCP/SDK feature. The documented mechanism is restricting the subagent's tool list (AgentDefinition tools / allowedTools listing the 3 mcp__server__tool names). Reword B accordingly."
+   },
+   {
+    "type": "give_away",
+    "detail": "A and D are strawmen."
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, C, D (execution speed, permissions, output format) are absurd; recall only."
+   }
+  ]
+ },
+ {
+  "id": 82,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt injection is not in the guide."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Duplicates Q4 and Q94."
+   }
+  ]
+ },
+ {
+  "id": 83,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Trivial: querying a read-only dashboard is obviously not a write use case; no task statement tested."
+   }
+  ]
+ },
+ {
+  "id": 84,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Idempotency is generic API design, not in the guide."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, C, D are strawmen."
+   }
+  ]
+ },
+ {
+  "id": 85,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 86,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Acronym trivia (MCP = Model Context Protocol); tests no judgment."
+   }
+  ]
+ },
+ {
+  "id": 87,
+  "ts": "4.3",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Trivial enum recall; could be reworked around guide's enum + 'unclear'/'other'+detail patterns."
+   }
+  ]
+ },
+ {
+  "id": 88,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "D ('have the model guess') and A are strawmen; sequential dependency is obvious."
+   }
+  ]
+ },
+ {
+  "id": 89,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, B, D (null, empty string, close connection) are strawmen; the guide-relevant nuance (distinguishing valid empty results from access failures, 2.2/5.3) is not tested."
+   }
+  ]
+ },
+ {
+  "id": 90,
+  "ts": "2.4",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, B, D (credentials in params/description/system prompt) are obviously wrong; consider recasting around ${VAR} expansion in project .mcp.json per 2.4."
+   }
+  ]
+ },
+ {
+  "id": 91,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Tool schema versioning/deprecation is generic API lifecycle design, not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 92,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 93,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Rate-limit framing is on the out-of-scope list; recast as a transient backend failure with isRetryable metadata."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Overlaps Q15."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, C, D (false success, stale data, unhandled exception) are strawmen."
+   }
+  ]
+ },
+ {
+  "id": 94,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt-injection definition recall; not in the guide."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Duplicates Q4 and Q82."
+   }
+  ]
+ },
+ {
+  "id": 95,
+  "ts": "2.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+   }
+  ]
+ },
+ {
+  "id": 96,
+  "ts": "2.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 97,
+  "ts": "2.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 98,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 99,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 100,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 101,
+  "ts": "2.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 102,
+  "ts": "2.3",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "bad_explanation",
+    "detail": "Says option D 'achieves the same result indirectly'. It doesn't: with only one tool and tool_choice still 'auto', the model can still answer in text. Only forced tool_choice guarantees the call."
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "ts": "2.4",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 104,
+  "ts": "2.4",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 105,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 106,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide 2.5 states it directly: 'When Edit fails due to non-unique text matches, using Read + Write as a fallback for reliable file modifications.' So the guide-aligned answer is C, but the key is B and the explanation relegates C to a secondary fallback."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "B (retry Edit with a larger unique old_string) is also documented Claude Code behaviour, so B and C are both defensible. Rewrite the stem (e.g. the surrounding lines are identical, so no unique anchor exists) to make C the only answer, or rekey to C."
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Pure recall with absurd distractors (API keys, UI theme, npm deps); doesn't test judgment."
+   }
+  ]
+ },
+ {
+  "id": 108,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "There is no 'System defaults' CLAUDE.md level, and the managed/enterprise policy level is left out. CLAUDE.md files in the hierarchy are all loaded additively; there is no documented 'closest file wins' override like .gitignore/ESLint. The guide covers the user/project/directory hierarchy and diagnosing which level an instruction lives in, not a strict precedence chain."
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 110,
+  "ts": "3.3",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Path-scoped glob rules are defined in .claude/rules/*.md files with YAML 'paths' frontmatter, not as glob patterns inside CLAUDE.md. Both the keyed option and the explanation are wrong. Rekey to a .claude/rules/ option."
+   },
+   {
+    "type": "give_away",
+    "detail": "The other distractors (env vars per directory, separate instances, pre-commit hook) are obviously wrong."
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 112,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. The guide mentions extended thinking only as inferior to independent review (4.6)."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors (all tasks, variable renames, boilerplate) are obviously wrong."
+   }
+  ]
+ },
+ {
+  "id": 113,
+  "ts": "2.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "stdio MCP servers are launched by Claude Code from .mcp.json or ~/.claude.json; they don't have to be 'running' beforehand. The point the guide tests is configuration scope and discovery at connection time."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors (package.json, auto-discovery, 'claude_' prefix) are absurd."
+   }
+  ]
+ },
+ {
+  "id": 114,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Recall item with absurd distractors."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Overlaps 118 and 146 (slash commands in .claude/commands/)."
+   }
+  ]
+ },
+ {
+  "id": 115,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Asks where to 'enforce' never committing to main and keys a CLAUDE.md instruction. The guide (1.4/1.5) says prompt instructions are probabilistic and guaranteed rules need programmatic enforcement (a hook or permission deny rule, or branch protection). No option offers that, and the explanation presents CLAUDE.md as enforcement."
+   },
+   {
+    "type": "give_away",
+    "detail": "The other options (.bashrc, UI panel, comments in source files) are absurd."
+   }
+  ]
+ },
+ {
+  "id": 116,
+  "ts": "5.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors are absurd (raise max_tokens, which controls output, to fit input; copy every file; split the repo)."
+   }
+  ]
+ },
+ {
+  "id": 117,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Trivial recall; distractors are obviously wrong."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "'FileWrite' is not a Claude Code tool name (the tool is Write)."
+   }
+  ]
+ },
+ {
+  "id": 118,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 146 (and of official sample Q4): /review command in .claude/commands/."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors (paste manually, set a reminder) are absurd. Also, a slash command does not by itself 'enforce' anything on every PR."
+   }
+  ]
+ },
+ {
+  "id": 119,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Per current Claude Code docs, user-invoked slash commands/skills are only available in interactive mode. In -p mode you describe the task instead, so '-p + slash command' is shaky (moderate confidence)."
+   },
+   {
+    "type": "give_away",
+    "detail": "The other combinations are obviously non-automated (interactive mode, manual run, user approval)."
+   }
+  ]
+ },
+ {
+  "id": 120,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Absurd distractors (expire after 24h, must re-paste)."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 107 (what CLAUDE.md is / that it persists)."
+   }
+  ]
+ },
+ {
+  "id": 121,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Trivial recall; distractors absurd."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Says HTTP requests go through Bash; Claude Code has a dedicated WebFetch tool."
+   }
+  ]
+ },
+ {
+  "id": 122,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd (send config via Slack, a shared .env). The real guide nuance, user-level vs project-level CLAUDE.md, is never tested."
+   }
+  ]
+ },
+ {
+  "id": 123,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Model comparison ('which model is most capable'), which is on the guide's out-of-scope list. It's also time-sensitive and lists the retired 'Claude Instant'."
+   }
+  ]
+ },
+ {
+  "id": 124,
+  "ts": "none",
+  "scenario": 2,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (permission prompts/modes aren't a task statement)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "By default Claude Code asks permission for any Bash command that isn't allow-listed, not only 'destructive or ambiguous' ones. The 'prefer reversible actions' rationale is invented."
+   }
+  ]
+ },
+ {
+  "id": 125,
+  "ts": "5.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors are absurd (minify file, ZIP project, verbosity setting)."
+   }
+  ]
+ },
+ {
+  "id": 126,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Edit is the tool for targeted modifications; Write is for creating or overwriting whole files (guide 2.5). Edit isn't among the options, the explanation says Write handles 'editing files', and 'FileWrite' isn't a real tool name."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors (Read, Glob) are obviously wrong."
+   }
+  ]
+ },
+ {
+  "id": 127,
+  "ts": "4.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   }
+  ]
+ },
+ {
+  "id": 128,
+  "ts": "4.5",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   }
+  ]
+ },
+ {
+  "id": 129,
+  "ts": "4.5",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   }
+  ]
+ },
+ {
+  "id": 130,
+  "ts": "4.2",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   }
+  ]
+ },
+ {
+  "id": 131,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   }
+  ]
+ },
+ {
+  "id": 132,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   },
+   {
+    "type": "give_away",
+    "detail": "The stem itself states the answer's rationale ('High-false-positive categories erode trust in accurate categories'). The stem also opens with inconsistent severity ratings for null-pointer risks, which the keyed fix (disable style/naming/doc categories) doesn't address. Tighten the stem."
+   }
+  ]
+ },
+ {
+  "id": 133,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   }
+  ]
+ },
+ {
+  "id": 134,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it)."
+   }
+  ]
+ },
+ {
+  "id": 135,
+  "ts": "4.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it). Also a near-verbatim copy of official sample Q12 (14 files, same options)."
+   }
+  ]
+ },
+ {
+  "id": 136,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 137,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 138,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 139,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 140,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 141,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "wrong_key",
+    "detail": "Guide 3.2 knowledge: 'Personal skill customization: creating personal variants in ~/.claude/skills/ with different names to avoid affecting teammates.' That is option A. A same-name personal skill (C) shadows the team skill for that developer, who then loses access to the team version and silently drifts from it."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "The explanation argues C is better than A because it keeps the name, which is the opposite of the guide's teaching."
+   }
+  ],
+  "suggested_key": "A"
+ },
+ {
+  "id": 142,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 143,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 144,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 145,
+  "ts": "3.3",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 146,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 147,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 148,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 149,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 150,
+  "ts": "3.3",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 151,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "bad_explanation",
+    "detail": "Calls option D 'a valid approach for path-scoped rules', but D uses a non-existent 'projects:' frontmatter key (the real key is 'paths'). Also, the guide's @import pattern is importing relevant standards into each package's CLAUDE.md, not only into the root file."
+   }
+  ]
+ },
+ {
+  "id": 152,
+  "ts": "3.3",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Terraform lives only in infra/, so an infra/CLAUDE.md (A) also scopes the rules correctly. The guide prefers .claude/rules/ mainly for conventions spread across directories, which isn't the case here."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "The stem says 'only when editing .tf files', yet the keyed glob is infra/**/* (all files). The explanation faults A for being unable to filter by file type, which applies equally to B as written. Use paths: [\"**/*.tf\"] or [\"infra/**/*.tf\"] and/or spread Terraform across directories."
+   }
+  ]
+ },
+ {
+  "id": 153,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 154,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 149: verbose discovery is filling the context, keyed Explore subagent, with /compact as a distractor."
+   }
+  ]
+ },
+ {
+  "id": 155,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 136: prose interpreted inconsistently, keyed 2-3 concrete input/output examples."
+   }
+  ]
+ },
+ {
+  "id": 156,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 157,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 158,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Counts don't match: the stem says 'three issues', options A/D say 'eight issues', but 2 logic bugs + 5 naming violations = 7."
+   }
+  ]
+ },
+ {
+  "id": 159,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 156: interview pattern before implementation, same key and parallel distractors."
+   }
+  ]
+ },
+ {
+  "id": 160,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 161,
+  "ts": "none",
+  "scenario": 1,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (prompt injection defence)."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd (trust the user, block the word 'ignore'). Programmatic 'sanitisation' is also not a reliable injection defence."
+   }
+  ]
+ },
+ {
+  "id": 162,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Anthropic's prompting docs recommend the system prompt for role/context, with task-specific instructions placed in the user turn. 'System prompt is most reliable for task instructions' is not documented guidance."
+   }
+  ]
+ },
+ {
+  "id": 163,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 164,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide 4.3/4.4: tool use with a JSON schema eliminates JSON syntax errors; retry-with-feedback is for semantic errors. The keyed validate-and-retry loop for a trailing-comma syntax error contradicts this and contradicts Q191 in this same chunk. Add a tool_use/schema option and key it."
+   }
+  ]
+ },
+ {
+  "id": 165,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (XML tag delimiters)."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd (fine-tuned on XML, needed for tool use)."
+   }
+  ]
+ },
+ {
+  "id": 166,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (chain-of-thought)."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd."
+   }
+  ]
+ },
+ {
+  "id": 167,
+  "ts": "none",
+  "scenario": 6,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (sampling temperature)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Claude's default temperature is 1.0, not 0.7, and the range is 0-1, so 2.0 isn't valid. Temperature 0 isn't fully deterministic either."
+   }
+  ]
+ },
+ {
+  "id": 168,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (role prompting)."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd (unlock hidden capabilities, bypass safety)."
+   }
+  ]
+ },
+ {
+  "id": 169,
+  "ts": "5.1",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "bad_explanation",
+    "detail": "The key (question after the document) matches Anthropic's long-context tips, but the 'recency bias / working memory' rationale and 'pre-document only for very short contexts' are invented. Ground it in the documented guidance and the guide's 5.1 position effects."
+   }
+  ]
+ },
+ {
+  "id": 170,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors are joke options (negative numbers, negative tone)."
+   }
+  ]
+ },
+ {
+  "id": 171,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "The most reliable enforcement per guide 4.3 is tool_use with a JSON schema (and forced/any tool_choice). The key 'schema in the prompt + validate' is not that, and no tool_use option exists."
+   },
+   {
+    "type": "give_away",
+    "detail": "The other options (ask Claude to confirm, use markdown) are absurd."
+   }
+  ]
+ },
+ {
+  "id": 172,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (ablation testing of prompts)."
+   }
+  ]
+ },
+ {
+  "id": 173,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "The explanation claims system-prompt instructions are 'cached' (prompt caching requires explicit cache_control and doesn't reduce context usage anyway). 'Truncation' isn't API behaviour: the API returns an error."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd ('exceed the limit gracefully', 'increase max_tokens indefinitely')."
+   }
+  ]
+ },
+ {
+  "id": 174,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (output markdown styling)."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd (use a different model, raise temperature)."
+   }
+  ]
+ },
+ {
+  "id": 175,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (extended-thinking prompting)."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "Anthropic's extended-thinking tips discourage prescriptive step-by-step guidance in general, so A is as defensible as C. The claim that CoT instructions 'interfere' is not documented."
+   }
+  ]
+ },
+ {
+  "id": 176,
+  "ts": "none",
+  "scenario": 6,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (assistant prefill)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Prefilling is not supported on recent Claude models, and it doesn't 'force JSON output mode'. The guide's structured-output mechanism is tool_use."
+   }
+  ]
+ },
+ {
+  "id": 177,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "The Messages API is stateless and the system prompt is sent with every request, so 'update the system prompt if the API supports it' is a vague, hedged key."
+   }
+  ]
+ },
+ {
+  "id": 178,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (prompt evaluation methodology / LLM-as-judge)."
+   }
+  ]
+ },
+ {
+  "id": 179,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors use absolute 'always/no impact' wording; the hedged option is obviously correct."
+   }
+  ]
+ },
+ {
+  "id": 180,
+  "ts": "none",
+  "scenario": 1,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Says the system prompt is where policy is 'most reliably enforced'. The guide (1.4/1.5) says guaranteed compliance needs programmatic enforcement, not prompts."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "'Post-processing alone misses what Claude says' makes no sense: post-processing inspects exactly what Claude says."
+   },
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (content-policy moderation)."
+   }
+  ]
+ },
+ {
+  "id": 181,
+  "ts": "4.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Final question sentence is duplicated (stem ends with the question, then repeats a shortened version of it). Option C says 4-6 examples where the guide says 2-4 (minor)."
+   }
+  ]
+ },
+ {
+  "id": 182,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (instruction drift over many turns)."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "The key (inject user-role reminders) is undocumented; D is equally defensible. It also conflicts with 183, which calls reminder injection a symptom fix."
+   }
+  ]
+ },
+ {
+  "id": 183,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "The key (replace rules with few-shot examples) vs A (reminders) is debatable and contradicts 182's key, which says reminders are the best fix for the same drift symptom."
+   }
+  ]
+ },
+ {
+  "id": 184,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Speculates about model internals ('attention weakens', 'dilution' of system prompt influence). Model internal architecture is out of scope per the guide, and the keyed cause is not documented behaviour."
+   }
+  ]
+ },
+ {
+  "id": 185,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 186,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 187,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 188,
+  "ts": "4.2",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 130: inconsistent review-comment format, keyed few-shot examples of location/issue/fix."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Says a format spec 'has likely already been tried given the problem description', but the stem never says so."
+   }
+  ]
+ },
+ {
+  "id": 189,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 190,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 191,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 192,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "bad_explanation",
+    "detail": "Says option C 'already failed as evidenced by the 30% text response rate', but the stem never says a prompt instruction was tried (only tool_choice 'auto')."
+   }
+  ]
+ },
+ {
+  "id": 193,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 194,
+  "ts": "4.4",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 195,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 196,
+  "ts": "4.5",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 197,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "The Claude API returns an error when the context window is exceeded; it never 'silently truncates' (that would only be client-side wrapper behaviour). The hedged 'depending on implementation' key is imprecise."
+   },
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd (switches to a larger model automatically)."
+   }
+  ]
+ },
+ {
+  "id": 198,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors absurd (delete old turns, 'hope it fits', ask the user to repeat). The guide-specific nuance is missing: progressive summarization loses amounts, dates and expectations, so transactional facts belong in a persistent 'case facts' block outside the summarized history. Rewrite with that as the key and a plain rolling summary as a distractor."
+   }
+  ]
+ },
+ {
+  "id": 199,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Correct option is by far the longest/most detailed and the distractors are weak or absurd; run of B-keyed items (199-211) all share this cue."
+   }
+  ]
+ },
+ {
+  "id": 200,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Definition of 'hallucination'; trivially answered."
+   }
+  ]
+ },
+ {
+  "id": 201,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt caching: guide only requires knowing it exists; no task statement covers what it is or its benefits."
+   }
+  ]
+ },
+ {
+  "id": 202,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt caching implementation is out of scope."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Prompt caching does not make data 'available' to subagents; each subagent still receives the document in its own prompt. Guide 1.3 teaches explicit context passing in the subagent prompt."
+   }
+  ]
+ },
+ {
+  "id": 203,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors (short system prompts, XML tags, low temperature) are absurd; only B is plausible."
+   }
+  ]
+ },
+ {
+  "id": 204,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Self-consistency/majority-vote is not taught; the guide (sample Q12) actually argues consensus across runs suppresses real findings. Explanation's 'gold standard' claim is unsupported."
+   }
+  ]
+ },
+ {
+  "id": 205,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. 'Context poisoning' term is not in the guide (closest is 5.4 context degradation); B is the only non-absurd option."
+   }
+  ]
+ },
+ {
+  "id": 206,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt caching eligibility is an implementation detail."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Not unique to system prompts: cache_control can also be placed on tools and message content blocks."
+   }
+  ]
+ },
+ {
+  "id": 207,
+  "ts": "5.6",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, C, D are absurd (raise temperature, answer from memory, larger model without the document)."
+   }
+  ]
+ },
+ {
+  "id": 208,
+  "ts": "1.7",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors (max_tokens, delete oldest half, temperature 0) are obviously wrong; B is the only real strategy."
+   }
+  ]
+ },
+ {
+  "id": 209,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 210,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "C and D are absurd; B is the only scalable option. Also 'process documents in batches' may be confused with the Message Batches API."
+   }
+  ]
+ },
+ {
+  "id": 211,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "B is the 'all of the good things' option against three obviously weak combos; tests no specific guide judgment."
+   }
+  ]
+ },
+ {
+  "id": 212,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem ends with a duplicated question sentence (e.g. 'What approach is most effective?' repeated after the scenario)."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "Guide 1.4 explicitly teaches decomposing multi-concern requests into distinct items; option A is a decomposition approach and item 213 keys decomposition for a near-identical problem. A vs C is defensible either way; tighten A (e.g. make 'handle independently' explicitly lose shared context) or explain why few-shot beats decomposition here."
+   }
+  ]
+ },
+ {
+  "id": 213,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem ends with a duplicated question sentence (e.g. 'What approach is most effective?' repeated after the scenario)."
+   }
+  ]
+ },
+ {
+  "id": 214,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem ends with a duplicated question sentence (e.g. 'What approach is most effective?' repeated after the scenario). Near-verbatim copy of official sample Q1."
+   }
+  ]
+ },
+ {
+  "id": 215,
+  "ts": "4.6",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem ends with a duplicated question sentence (e.g. 'What approach is most effective?' repeated after the scenario)."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "Keyed A is same-context self-critique, which guide 4.6 says is weaker than independent review; D (few-shot showing complete explanations incl. policy, timelines, next steps) is backed by 4.2 (few-shot for consistent output, generalizes to novel cases). A vs D both defensible."
+   }
+  ]
+ },
+ {
+  "id": 216,
+  "ts": "1.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem ends with a duplicated question sentence (e.g. 'What approach is most effective?' repeated after the scenario)."
+   }
+  ]
+ },
+ {
+  "id": 217,
+  "ts": "2.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stem ends with a duplicated question sentence (e.g. 'What approach is most effective?' repeated after the scenario). Near-verbatim copy of official sample Q2."
+   }
+  ]
+ },
+ {
+  "id": 218,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 219,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Keyed answer is semantic embeddings/vector retrieval, an out-of-scope topic (embeddings/vector DB)."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "85k tokens fits in context; guide 5.1 favours extracting persistent structured facts/conclusions; B ('progressive summarization capturing key conclusions') and D are defensible, and the explanation's dismissal of B contradicts B's own wording."
+   }
+  ]
+ },
+ {
+  "id": 220,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 221,
+  "ts": "5.1",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "C is 2-3x longer than other options and restates the guide's 'lost in the middle' wording verbatim."
+   }
+  ]
+ },
+ {
+  "id": 222,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 223,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 224,
+  "ts": "5.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "B is ~2x longer than other options and echoes guide 5.4 wording; A (rate limit) and D are weak."
+   }
+  ]
+ },
+ {
+  "id": 225,
+  "ts": "5.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "C (restart with a summary of findings) is endorsed by guide 1.7 ('new session with a structured summary is more reliable than resuming with stale tool results') and 5.4 (inject phase summaries). Explanation's claim that restarting 'loses accumulated understanding' conflicts with that; reword C or the explanation."
+   }
+  ]
+ },
+ {
+  "id": 226,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "B is the longest option and paraphrases guide 5.5 knowledge bullet verbatim."
+   }
+  ]
+ },
+ {
+  "id": 227,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "B is ~2x longer than any distractor and restates the calibration bullet; A and D are weak."
+   }
+  ]
+ },
+ {
+  "id": 228,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "B is ~2x longer than other options and lists claim-source-mapping fields verbatim from 5.6."
+   }
+  ]
+ },
+ {
+  "id": 229,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. ReAct/MRKL/ReWOO taxonomy; the claim that 'Claude primarily uses ReAct' is not documented."
+   }
+  ]
+ },
+ {
+  "id": 230,
+  "ts": "1.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Guide 1.2 says the coordinator manages all inter-subagent communication and information routing, so B ('pass context between agents') is partly correct; A is also partly right. D is vague. Rewrite distractors to be clearly wrong or make D the hub-and-spoke description."
+   }
+  ]
+ },
+ {
+  "id": 231,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Tests Claude's behavioural guidelines on checking in, not architecture decisions."
+   }
+  ]
+ },
+ {
+  "id": 232,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Claude's trust/principal hierarchy is safety-training/model-behaviour content, outside the guide."
+   }
+  ]
+ },
+ {
+  "id": 233,
+  "ts": "1.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Stem describes the answer ('specialized subagents ... coordinated by a central planner'); pure definition recall."
+   }
+  ]
+ },
+ {
+  "id": 234,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Option D contains the term 'agentic loop' the stem asks for; others are absurd. Pure terminology."
+   }
+  ]
+ },
+ {
+  "id": 235,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 236,
+  "ts": "3.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 237,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Computer use is explicitly out of scope."
+   }
+  ]
+ },
+ {
+  "id": 238,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. 'Minimal footprint' safety principle; distractors absurd."
+   }
+  ]
+ },
+ {
+  "id": 239,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Sync vs async subagents with callbacks is not how the guide frames subagents (Task tool, results returned to coordinator); distractors absurd."
+   }
+  ]
+ },
+ {
+  "id": 240,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Definition of human-in-the-loop; give-away."
+   }
+  ]
+ },
+ {
+  "id": 241,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Claude's handling of permission claims is safety/model-behaviour content, outside the guide."
+   }
+  ]
+ },
+ {
+  "id": 242,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 243,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Trivial classification of irreversible actions."
+   }
+  ]
+ },
+ {
+  "id": 244,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 245,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Sandboxing definition."
+   }
+  ]
+ },
+ {
+  "id": 246,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 247,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 248,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 249,
+  "ts": "4.3",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 250,
+  "ts": "1.3",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 251,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP host/client/server roles are protocol architecture, not tested."
+   }
+  ]
+ },
+ {
+  "id": 252,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "MCP transports are hosting/infrastructure detail (out of scope)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Explanation says Streamable HTTP was added in the 2024-11-05 spec; it was introduced in the 2025-03-26 revision."
+   }
+  ]
+ },
+ {
+  "id": 253,
+  "ts": "2.4",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 254,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "In the Messages API only name and input_schema are required; description is optional (strongly recommended). Stem 'which three fields are required' is false as written."
+   }
+  ]
+ },
+ {
+  "id": 255,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 256,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Messages API tool_result content supports text, image, and document blocks; 'resource (URI reference)' is an MCP content type, and MCP also supports audio, so option B is not cleanly wrong."
+   }
+  ]
+ },
+ {
+  "id": 257,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Tests the same fact as 235 (isError flag on tool_result)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Mixes layers: in the Messages API the tool_result field is is_error; isError is the MCP CallToolResult flag."
+   }
+  ]
+ },
+ {
+  "id": 258,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP sampling is not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 259,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP roots are not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 260,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 261,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "MCP server implementation/state management is hosting/implementation detail, outside the guide."
+   }
+  ]
+ },
+ {
+  "id": 262,
+  "ts": "2.4",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 263,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 254 (tool definition fields)."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation says each tool 'must have' a description; description is optional in the API."
+   }
+  ]
+ },
+ {
+  "id": 264,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Security hardening of MCP servers that execute shell commands is server implementation/hosting, outside the guide."
+   }
+  ]
+ },
+ {
+  "id": 265,
+  "ts": "2.3",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 266,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP prompt primitive is not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 267,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 268,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP notifications are not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 269,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Tool-name casing trivia; the API accepts any [a-zA-Z0-9_-] name and does not mandate snake_case."
+   }
+  ]
+ },
+ {
+  "id": 270,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 247 (tool results returned as a user message with tool_result blocks matching tool_use_id)."
+   }
+  ]
+ },
+ {
+  "id": 271,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "stdio process lifecycle is MCP hosting/infrastructure detail."
+   }
+  ]
+ },
+ {
+  "id": 272,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide 2.2/5.3 distinguish access failures from valid empty results (successful query, no match). A not-found lookup is a valid empty result, so D (success with explicit not_found status) is defensible or better; keying isError:true for not-found conflicts with that distinction (the explanation even concedes empty results 'might be valid')."
+   }
+  ]
+ },
+ {
+  "id": 273,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP tool 'title' field trivia."
+   }
+  ]
+ },
+ {
+  "id": 274,
+  "ts": "2.4",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 275,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP initialize handshake is protocol internals."
+   }
+  ]
+ },
+ {
+  "id": 276,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. 64-char tool-name limit is pure trivia."
+   }
+  ]
+ },
+ {
+  "id": 277,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 278,
+  "ts": "2.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Claude Code does not read MCP servers from settings.json 'mcpServers'; project servers go in .mcp.json at the repo root and user/local servers in ~/.claude.json. Option C is also wrong (.claude/mcp.json). No correct option exists; rewrite options around .mcp.json vs ~/.claude.json."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide 2.4 names .mcp.json (project) and ~/.claude.json (user) as the MCP config locations."
+   }
+  ]
+ },
+ {
+  "id": 279,
+  "ts": "3.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Keyed D says user settings override project settings; in Claude Code project settings (.claude/settings.json, and settings.local.json) take precedence over ~/.claude/settings.json. Explanation repeats the reversed precedence. A gets precedence right but adds a dubious 'cannot configure API keys' clause, so no option is cleanly correct; rewrite."
+   }
+  ]
+ },
+ {
+  "id": 280,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Session cost/plan usage/billing is out of scope (billing, pricing)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Claim that /cost and /stats are aliases for /usage is unverified; /cost is the long-documented session-cost command."
+   }
+  ]
+ },
+ {
+  "id": 281,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 282,
+  "ts": "3.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 283,
+  "ts": "2.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Keyed B puts project MCP servers in .claude/settings.json; per Claude Code and guide 2.4, project-scoped servers go in .mcp.json at the project root (user/local scope in ~/.claude.json). No option is correct; explanation repeats the error."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide 2.4: project-level .mcp.json vs user-level ~/.claude.json."
+   }
+  ]
+ },
+ {
+  "id": 284,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A is the obvious textbook definition; distractors are misconceptions any candidate rules out. Generic API recall, maps to no task statement."
+   }
+  ]
+ },
+ {
+  "id": 285,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Token pricing/tokenization is explicitly out of scope."
+   }
+  ]
+ },
+ {
+  "id": 286,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Cache breakpoint limits are prompt-caching implementation detail (out of scope)."
+   }
+  ]
+ },
+ {
+  "id": 287,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 288,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt caching implementation and cost calculations are out of scope."
+   }
+  ]
+ },
+ {
+  "id": 289,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Generic safety rationale; distractors absurd."
+   }
+  ]
+ },
+ {
+  "id": 290,
+  "ts": "3.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 291,
+  "ts": "3.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 292,
+  "ts": "3.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation says ~/.claude/settings.json overrides project settings; project settings take precedence over user settings in Claude Code."
+   }
+  ]
+ },
+ {
+  "id": 293,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 294,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 295,
+  "ts": "3.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 296,
+  "ts": "3.2",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 297,
+  "ts": "5.4",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 298,
+  "ts": "3.6",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "wrong_key",
+    "detail": "Claude Code CLI docs: --allowedTools lists tools that execute WITHOUT a permission prompt (pre-approval); restricting the available tool set is done with --tools / --disallowedTools. A is correct, B is wrong."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation repeats the false 'restricts to only these tools' claim."
+   }
+  ],
+  "suggested_key": "A"
+ },
+ {
+  "id": 299,
+  "ts": "1.7",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 300,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); permission-rule syntax (Bash(git *)) is not in any Domain 3 task statement or the appendix technology list."
+   }
+  ]
+ },
+ {
+  "id": 301,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 302,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "API key / credential configuration is explicitly out of scope (Claude API authentication; API key details)."
+   }
+  ]
+ },
+ {
+  "id": 303,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "--output-format accepts text, json AND stream-json; keyed option says only text/json. The json output is a result object (type, subtype, result, session_id, usage, cost), not a message with role/content/stop_reason as the option and explanation claim."
+   }
+  ]
+ },
+ {
+  "id": 304,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 305,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Documented Notification hook fires when Claude Code needs permission to use a tool or the prompt has been idle awaiting input; 'when a long-running task completes / milestone' describes Stop, not Notification. Keyed option and explanation are partly wrong."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation lists task-completion and milestones as triggers, which is incorrect."
+   }
+  ]
+ },
+ {
+  "id": 306,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); settings.json 'model' key / model IDs are not in the guide; drifts toward model comparison, which is out of scope."
+   }
+  ]
+ },
+ {
+  "id": 307,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 308,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); merging of permissions.allow arrays across settings scopes is not covered by the guide."
+   }
+  ]
+ },
+ {
+  "id": 309,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 310,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 311,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); /ultrareview product feature is not in the guide; explanation also references separate billing (billing is out of scope)."
+   }
+  ]
+ },
+ {
+  "id": 312,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); permissions deny/allow precedence is not covered by any task statement."
+   }
+  ]
+ },
+ {
+  "id": 313,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); prompt-injection security is not a guide topic."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 325 (prompt injection definition/mitigation)."
+   }
+  ]
+ },
+ {
+  "id": 314,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); general model safety disposition, not a guide skill."
+   },
+   {
+    "type": "give_away",
+    "detail": "Keyed answer is the only reasonable option; distractors are clearly bad."
+   }
+  ]
+ },
+ {
+  "id": 315,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors (extended thinking to guess live data, stale system-prompt values) are absurd; correct answer obvious."
+   },
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); no task statement covers this."
+   }
+  ]
+ },
+ {
+  "id": 316,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); definition of 'grounding'; distractors lean on fine-tuning/Constitutional AI which are out of scope."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 353 (grounding)."
+   }
+  ]
+ },
+ {
+  "id": 317,
+  "ts": "4.3",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 318,
+  "ts": "4.3",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Pure definition; distractors A and D are absurd. Reframe around the guide's skill: optional/nullable vs required fields to stop the model fabricating values."
+   }
+  ]
+ },
+ {
+  "id": 319,
+  "ts": "4.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Definition-level item; distractors (batched API calls, keyword-only prompts, shortened context) are not plausible. Reframe as a scenario where detailed instructions yield inconsistent format and few-shot is the fix."
+   }
+  ]
+ },
+ {
+  "id": 320,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); assistant prefill is not in the guide (guide teaches tool_use + JSON schema for structured output); prefill is also unsupported on recent Claude models."
+   }
+  ]
+ },
+ {
+  "id": 321,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); chain-of-thought definition not in guide."
+   }
+  ]
+ },
+ {
+  "id": 322,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); zero-shot CoT definition not in guide."
+   }
+  ]
+ },
+ {
+  "id": 323,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); role prompting definition not in guide."
+   }
+  ]
+ },
+ {
+  "id": 324,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); stop_sequences API param is not in the guide (only stop_reason is)."
+   }
+  ]
+ },
+ {
+  "id": 325,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); prompt-injection defence not a guide topic."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 313."
+   }
+  ]
+ },
+ {
+  "id": 326,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Constitutional AI / safety training is explicitly on the out-of-scope list."
+   }
+  ]
+ },
+ {
+  "id": 327,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); effect of 'think carefully' wording; also edges into model internals."
+   }
+  ]
+ },
+ {
+  "id": 328,
+  "ts": "4.2",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 329,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Sampling parameters (top-p vs temperature) are model-internals trivia not in any task statement."
+   }
+  ]
+ },
+ {
+  "id": 330,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide 4.3: tool_use with a JSON schema (forced/any tool_choice) is the MOST reliable approach for schema-compliant output. Keyed answer (instructions + prefill '{' + stop_sequences) is a weaker prompt-only technique and no option offers tool_use. Prefill is also unsupported on recent models."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation never mentions tool use / JSON schemas and endorses temperature 0, which the guide does not teach."
+   }
+  ]
+ },
+ {
+  "id": 331,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); persona consistency not in guide."
+   }
+  ]
+ },
+ {
+  "id": 332,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "user/assistant role naming is trivial; distractors 'client'/'input' are absurd."
+   },
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); "
+   }
+  ]
+ },
+ {
+  "id": 333,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); generic instruction-formatting advice; not tied to a task statement."
+   }
+  ]
+ },
+ {
+  "id": 334,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); extended thinking only appears in the guide as inferior to independent review (4.6)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Thinking is returned as 'thinking' content blocks in the API response, not <thinking> tags."
+   }
+  ]
+ },
+ {
+  "id": 335,
+  "ts": "5.6",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 336,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); Anthropic/operator/user trust hierarchy is safety-training material, not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 337,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Stem includes 'a specific JSON schema'; guide 4.3 says tool_use with JSON schemas is the most reliable way to guarantee schema compliance, whereas examples (4.2) improve consistency but don't guarantee it. Either drop JSON schema from the stem or add a tool_use option as the key."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Option B's 'response_format' is the OpenAI parameter name, not Claude's; makes the distractor misleading rather than testing judgment."
+   }
+  ]
+ },
+ {
+  "id": 338,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); generic behaviour under conflicting instructions."
+   }
+  ]
+ },
+ {
+  "id": 339,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); analysis-before-recommendation ordering is generic CoT advice."
+   }
+  ]
+ },
+ {
+  "id": 340,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); distractors argue via RLHF (out of scope)."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Key says 'has no effect' while explanation concedes studies found minor effects; also correct option is the conspicuous short one."
+   }
+  ]
+ },
+ {
+  "id": 341,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 342,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Extended-thinking billing/token accounting is pricing detail (out of scope)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "The API strips prior-turn thinking blocks from context for most models, so they are not simply re-billed as input as stated."
+   }
+  ]
+ },
+ {
+  "id": 343,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); RAG definition; embeddings/vector-DB details are on the out-of-scope list."
+   }
+  ]
+ },
+ {
+  "id": 344,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Thinking-token billing across turns is pricing detail (out of scope)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Previous-turn thinking blocks are automatically stripped by the API and don't count toward input for most models; keyed claim that they are billed as input when included is misleading."
+   }
+  ]
+ },
+ {
+  "id": 345,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Guide 1.3 names the Task tool (with 'Task' in allowedTools and AgentDefinition) as the subagent-spawning mechanism in the Agent SDK. Keyed 'call the API from inside a tool' is a hand-rolled alternative and no Task-tool option exists; rewrite with Task tool as key."
+   }
+  ]
+ },
+ {
+  "id": 346,
+  "ts": "1.6",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 347,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Keyed definition ('agent that takes actions with real-world consequences') is not what defines a subagent in the guide: a subagent is a specialised agent spawned by a coordinator via the Task tool with its own isolated context, system prompt and restricted tools (1.2/1.3). Synthesis/analysis subagents often take no real-world actions."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation repeats the inaccurate definition."
+   }
+  ]
+ },
+ {
+  "id": 348,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); multi-agent safety/trust (compromised orchestrator) is safety-training material, not a guide task statement."
+   }
+  ]
+ },
+ {
+  "id": 349,
+  "ts": "5.4",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 350,
+  "ts": "5.4",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "C (periodic external snapshots so the agent can resume after interruption) is closer to the guide's crash-recovery manifest pattern (5.4) than A, and the explanation itself lists 'progress is saved so the task can resume if interrupted'; A vs C both defensible."
+   }
+  ]
+ },
+ {
+  "id": 351,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); 'galaxy-brained' reasoning is safety/alignment terminology, not in the guide."
+   }
+  ]
+ },
+ {
+  "id": 352,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); negative vs positive instructions not in guide."
+   }
+  ]
+ },
+ {
+  "id": 353,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); grounding definition; distractor C relies on embeddings internals."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 316."
+   }
+  ]
+ },
+ {
+  "id": 354,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); system prompt confidentiality not in guide."
+   }
+  ]
+ },
+ {
+  "id": 355,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 356,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); generic multi-turn vs single-prompt choice."
+   }
+  ]
+ },
+ {
+  "id": 357,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Definition of hallucination; correct option obvious."
+   },
+   {
+    "type": "out_of_scope",
+    "detail": "Not covered by any task statement in the guide (generic/trivia recall); "
+   }
+  ]
+ },
+ {
+  "id": 358,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Streaming API / SSE is explicitly out of scope."
+   }
+  ]
+ },
+ {
+  "id": 359,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt caching implementation details (KV cache) are explicitly out of scope beyond knowing it exists."
+   }
+  ]
+ },
+ {
+  "id": 360,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt-caching minimum token thresholds are out-of-scope implementation detail; also tied to a retired model (Claude 3.5 Sonnet)."
+   }
+  ]
+ },
+ {
+  "id": 361,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt-caching TTL is out-of-scope implementation detail."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "A 1-hour TTL option also exists, so B is partially defensible."
+   }
+  ]
+ },
+ {
+  "id": 362,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Token counting is explicitly out of scope."
+   }
+  ]
+ },
+ {
+  "id": 363,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 364,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 365,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt-caching usage fields and pricing percentages are out of scope."
+   }
+  ]
+ },
+ {
+  "id": 366,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "cache_control breakpoint placement is prompt-caching implementation detail (out of scope)."
+   }
+  ]
+ },
+ {
+  "id": 367,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Tokenization specifics (tokens-to-words ratio) are explicitly out of scope."
+   }
+  ]
+ },
+ {
+  "id": 368,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 369,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 370,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Cache-write pricing and break-even calculation are pricing/prompt-caching details (out of scope)."
+   }
+  ]
+ },
+ {
+  "id": 371,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 372,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "The API returns a 400 invalid_request_error ('prompt is too long'); 422 is not used. Minor, but the keyed option should say 400."
+   }
+  ]
+ },
+ {
+  "id": 373,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "API pricing (input vs output token costs, caching discounts) is explicitly out of scope."
+   }
+  ]
+ },
+ {
+  "id": 374,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Relies on RAG/vector indexing and per-query pricing ('~$3 per query') - embeddings/vector DB and pricing calcs are out of scope; no matching task statement."
+   }
+  ]
+ },
+ {
+  "id": 375,
+  "ts": "1.5",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation dismisses hooks as 'adding complexity and can be misconfigured'; guide 1.5 explicitly teaches tool-call interception hooks to block refunds above a threshold and redirect to escalation for guaranteed compliance."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "B (hook) and D (server-side threshold check) are both deterministic; B as worded ('modify to cap the amount') is weaker than block-and-redirect, but the guide's taught answer is a hook. Reword B to 'block and redirect to escalation' and clarify which is intended."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 376 with the opposite conclusion about hooks vs tool-side errors."
+   }
+  ]
+ },
+ {
+  "id": 376,
+  "ts": "1.5",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 375 (threshold/approval enforcement); the two keys and explanations contradict each other about hooks vs in-tool checks."
+   }
+  ]
+ },
+ {
+  "id": 377,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 378,
+  "ts": "1.7",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 379,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 380,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 381,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 382,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 379 (structured errors with errorCategory/isRetryable)."
+   }
+  ]
+ },
+ {
+  "id": 383,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 377 (structured handoff summary on escalation)."
+   }
+  ]
+ },
+ {
+  "id": 384,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 385,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 386,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 387,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 388,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 389,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "A (automatic retry with backoff) is defensible: guide 2.2/5.3 endorses local recovery for transient failures like timeouts. C may be better because a refund is non-idempotent and the customer is waiting, but neither stem nor explanation makes that argument; explanation also mislabels A as 'silent'."
+   }
+  ]
+ },
+ {
+  "id": 390,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Current MCP spec routes input-validation errors as tool execution errors (isError: true) so the model can self-correct; protocol (JSON-RPC) errors are for unknown tools/malformed requests. Keying 'invalid parameters = protocol error' conflicts with this and with guide 2.2, which treats validation errors as a structured error category returned to the agent."
+   }
+  ]
+ },
+ {
+  "id": 391,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 392,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 393,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Stem asks what the confirmation tool's OUTPUT should include; only B answers that - A, C, D are process mechanisms, so the key is identifiable without judgment."
+   }
+  ]
+ },
+ {
+  "id": 394,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "B ('single monolithic tool with internal logic for both operations') and C ('composite tool performing discovery and initial analysis in one call') describe essentially the same design; the distinction is not defensible."
+   }
+  ]
+ },
+ {
+  "id": 395,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 386 (MCP isError flag for tool failures)."
+   }
+  ]
+ },
+ {
+  "id": 396,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 397,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "MCP tool-annotation trust is not covered by any task statement in the guide."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "D (verify via sandbox behavioural testing) is a form of the verification A requires; A and D overlap."
+   }
+  ]
+ },
+ {
+  "id": 398,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 399,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 400,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 401,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 402,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 403,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 404,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 405,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Options refer to creating/playing a playlist, but the stem never establishes a music-app context."
+   },
+   {
+    "type": "out_of_scope",
+    "detail": "Generic conversational-UX question; does not map to any task statement (5.2 covers clarification for multiple customer matches, not this)."
+   }
+  ]
+ },
+ {
+  "id": 406,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Adapting to user expertise level is generic prompt/UX design, not in the syllabus."
+   }
+  ]
+ },
+ {
+  "id": 407,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Pure recall that the system prompt holds persistent instructions; distractors (env vars, first assistant message) are implausible."
+   }
+  ]
+ },
+ {
+  "id": 408,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Key B discards all but the last 2-3 exchanges; guide 5.1 stresses passing complete history and extracting key facts into a persistent block rather than dropping history."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "No option reflects the guide's approach (case-facts block / trimming verbose tool or RAG output); B is only the least-bad choice. RAG framing also edges toward vector-DB territory."
+   }
+  ]
+ },
+ {
+  "id": 409,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Prompt versioning across conversations is not covered by any task statement."
+   }
+  ]
+ },
+ {
+  "id": 410,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 411,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 412,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Response-style/phrase suppression (prefill, temperature) is not in the syllabus."
+   }
+  ]
+ },
+ {
+  "id": 413,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Periodic guideline reinforcement is not a guide-taught technique; guide-aligned remedies (persistent case-facts block outside summarized history, fresh session with structured summary per 1.7) are absent, so the key rests on general heuristics."
+   }
+  ]
+ },
+ {
+  "id": 414,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 415,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Chatbot clarifying-question frequency is generic UX, not mapped to any task statement."
+   }
+  ]
+ },
+ {
+  "id": 416,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Extraction from restaurant images implies vision, which is out of scope."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 432 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 417,
+  "ts": "4.5",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 418,
+  "ts": "4.5",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 419,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 439 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 420,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 421,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 422,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 488 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 423,
+  "ts": "4.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 434 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 424,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 433 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 425,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 431 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 426,
+  "ts": "5.6",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "With no evidence that the table is more reliable, keyed D is arbitrary value selection; guide 5.6/4.4 favour capturing conflicting values with source attribution (A) or conflict_detected flags. 436 justifies table preference with 90% historical accuracy; this stem does not."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "A is at least as defensible as D per the guide."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 436 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 427,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 428,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 429,
+  "ts": "4.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "wrong_key",
+    "detail": "With up to 24h batch processing and no latency SLA, no batch cadence guarantees same-day ('end of day') completion for a noon submission; only real-time (A) guarantees it. Rewrite as the guide's 30h-SLA example if C is to stay keyed."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Claims the 24-hour window 'completes well within the end-of-day SLA', which is false."
+   }
+  ],
+  "suggested_key": "A"
+ },
+ {
+  "id": 430,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "formatting",
+    "detail": "Stem pastes the scenario blurb and garbles it ('maintains high edge cases gracefully')."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 433 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 431,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 432,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 433,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 434,
+  "ts": "4.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 435,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 436,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "Guide 4.4/5.6 teach conflict_detected flags and annotating conflicts rather than picking one value; C/D are defensible. A works only because of the 90% historical figure, and silently errs ~10% of the time; consider having the explanation acknowledge this."
+   }
+  ]
+ },
+ {
+  "id": 437,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 438,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 439,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 440,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 441,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 442,
+  "ts": "5.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 443,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 444,
+  "ts": "1.7",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Option B and explanation call it a '/fork_session' command; fork_session is a session option (SDK fork_session / CLI --fork-session with --resume), not a slash command. Guide names it 'fork_session'."
+   }
+  ]
+ },
+ {
+  "id": 445,
+  "ts": "1.7",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Explanation refers to '/fork_session'; it is a session option, not a slash command (option A wording is correct)."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 444 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 446,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 447,
+  "ts": "1.7",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 448,
+  "ts": "1.6",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 449,
+  "ts": "3.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "formatting",
+    "detail": "Inline '- Request A / - Request B' list is flattened into the stem; needs line breaks."
+   }
+  ]
+ },
+ {
+  "id": 450,
+  "ts": "2.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 451,
+  "ts": "1.7",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 452,
+  "ts": "5.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 453,
+  "ts": "2.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 454,
+  "ts": "5.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 455,
+  "ts": "1.6",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 456,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 457,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 458,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 459,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 460,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 461,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "A (coordinator reviews analysis output for gaps and re-invokes search) matches guide 1.2 wording almost verbatim; B differs only in who surfaces the gap. The explanation's 'unstructured parsing' distinction is not in the stem."
+   }
+  ]
+ },
+ {
+  "id": 462,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation for B cites '15-30K tokens of structured findings', a figure not in the stem."
+   }
+  ]
+ },
+ {
+  "id": 463,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation for A cites '120K+ tokens', not in the stem."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 457 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 464,
+  "ts": "5.4",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 465,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 466,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 462 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 467,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 468,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 469,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 470,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 471,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 472,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 473,
+  "ts": "4.2",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 474,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 475,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "formatting",
+    "detail": "Shell command with line-continuation backslashes flattened into the stem ('claude -p \\ --system-prompt ...'); needs a code block."
+   }
+  ]
+ },
+ {
+  "id": 476,
+  "ts": "4.5",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 477,
+  "ts": "4.4",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 478,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "A (REVIEW.md with skip rules and evidence requirement) is the documented review-specific mechanism in Claude Code Review and directly targets all three noise categories; the explanation concedes this. D is guide-aligned (3.6 CLAUDE.md), but A is defensible; REVIEW.md is also beyond the guide."
+   }
+  ]
+ },
+ {
+  "id": 479,
+  "ts": "4.2",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "wrong_key",
+    "detail": "Guide 4.2 explicitly names 'branch-level test coverage gaps' as a case where few-shot examples demonstrate ambiguous-case handling, so A is the guide-aligned answer."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation dismisses few-shot examples for this exact use case, contrary to 4.2."
+   }
+  ],
+  "suggested_key": "A"
+ },
+ {
+  "id": 480,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 481,
+  "ts": "1.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 482,
+  "ts": "4.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 483,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 484,
+  "ts": "4.1",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "D (remove conservative instructions, report all, programmatically suppress historically high-FP categories) matches guide 4.1's 'temporarily disabling high false-positive categories' and avoids confidence-based filtering that 4.1 disfavours; B relies on self-reported confidence thresholds."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 472 (same concept and largely same distractors)."
+   }
+  ]
+ },
+ {
+  "id": 485,
+  "ts": "4.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 486,
+  "ts": "5.1",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Input exceeding the context window is rejected by the API, not silently degraded; 2.5K of tool tokens near a 200K limit does not explain systematically missing the final third. Key A's mechanism is dubious."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "Position/attention effects (B/C, cf. 5.1 lost-in-the-middle) are at least as plausible given the symptom."
+   }
+  ]
+ },
+ {
+  "id": 487,
+  "ts": "1.6",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "Keyed B (summarize before extraction) conflicts with 5.1's warning that summarization loses precise values; chunked extraction (A, prompt chaining) or few-shot for scattered information (C, 4.2) are equally defensible."
+   }
+  ]
+ },
+ {
+  "id": 488,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 489,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 490,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 491,
+  "ts": "4.2",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 492,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 493,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 494,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 495,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category heading pasted at start of stem (e.g. '<Scenario> - <Topic>'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 496,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "wrong_key",
+    "detail": "Guide 3.1 skill: 'Using the /memory command to verify which memory files are loaded and diagnose inconsistent behavior across sessions' - this is exactly B, the most efficient FIRST diagnostic. Random per-session inconsistency points to a file not loading (e.g. launched from another directory)."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Explanation implies user-level ~/.claude/CLAUDE.md is a 'higher-priority layer' that overrides project instructions; project-level instructions take precedence over user-level."
+   }
+  ],
+  "suggested_key": "B"
+ },
+ {
+  "id": 497,
+  "ts": "2.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Keyed option A shows '/mcp_servername_deploy_checklist' (single underscores) while the explanation correctly states the format is /mcp__servername__promptname. Fix option text. Note MCP prompts are not named in the guide (marginal scope)."
+   }
+  ]
+ },
+ {
+  "id": 498,
+  "ts": "1.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "formatting",
+    "detail": "Numbered requirements list flattened inline into the stem."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Keyed option C uses invalid permission syntax 'Edit:!/db/migrations/**'; the explanation itself admits the correct form is Edit(/db/migrations/**). The correct answer must not contain the invalid syntax."
+   }
+  ]
+ },
+ {
+  "id": 499,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 500,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 501,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 502,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "wrong_key",
+    "detail": "Stem states the issues interact. Guide 3.5: 'Addressing multiple interacting issues in a single detailed message when fixes interact, versus sequential iteration for independent issues' -> B. Keyed D (sequential) is the guide's prescription for independent issues."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation argues sequential fixing for interacting issues, the opposite of task 3.5."
+   }
+  ],
+  "suggested_key": "B"
+ },
+ {
+  "id": 503,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 504,
+  "ts": "1.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 505,
+  "ts": "3.5",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 506,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 507,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 508,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 509,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 510,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 511,
+  "ts": "5.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 512,
+  "ts": "1.5",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 513,
+  "ts": "1.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 514,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 515,
+  "ts": "2.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 516,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 517,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 518,
+  "ts": "1.7",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 519,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 520,
+  "ts": "1.4",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 519. Both test the structured handoff summary on escalate_to_human with near-identical keyed answers."
+   }
+  ]
+ },
+ {
+  "id": 521,
+  "ts": "2.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 522,
+  "ts": "1.7",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 523,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 524,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 525,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "ambiguous",
+    "detail": "B is verbatim guide 2.5 skill ('starting with Grep to find entry points, then using Read to follow imports and trace flows, rather than reading all files upfront'); C (subagents for verbose exploration) is also guide-backed (5.4). Auth is cross-cutting, so per-service parallel split is not clearly superior; explanation dismisses B on weak grounds. Lean B or make the stem explicitly about context exhaustion."
+   }
+  ]
+ },
+ {
+  "id": 526,
+  "ts": "1.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 527,
+  "ts": "2.4",
+  "scenario": 4,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 528,
+  "ts": "4.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "wrong_key",
+    "detail": "Guide 4.5 skill: 'Calculating batch submission frequency based on SLA constraints (e.g., 4-hour windows to guarantee 30-hour SLA with 24-hour batch processing)' -> A. 6h + 24h = 30h leaves zero margin, incompatible with 99.9% reliability."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation rejects the exact 4-hour answer the guide gives as 'unnecessarily frequent'."
+   }
+  ],
+  "suggested_key": "A"
+ },
+ {
+  "id": 529,
+  "ts": "5.5",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 530,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 531,
+  "ts": "3.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 532,
+  "ts": "2.4",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 533,
+  "ts": "3.1",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 534,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 535,
+  "ts": "2.1",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 536,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 537,
+  "ts": "2.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 538,
+  "ts": "4.5",
+  "scenario": 5,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "out_of_scope",
+    "detail": "Tests prompt-caching implementation details (cache_control breakpoints, 5-min vs 1-hour TTL, cache hit rates in batches) - explicitly out of scope ('Prompt caching implementation details beyond knowing it exists')."
+   }
+  ]
+ },
+ {
+  "id": 539,
+  "ts": "4.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 540,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   }
+  ]
+ },
+ {
+  "id": 541,
+  "ts": "3.6",
+  "scenario": 5,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Options use '/CLAUDE.md' (filesystem root), not the project root CLAUDE.md (./CLAUDE.md). Also tests --bare / --append-system-prompt-file / --exclude-dynamic-system-prompt-sections, CLI trivia beyond the guide's CI flags (-p, --output-format json, --json-schema); consider rewriting around guide-listed flags."
+   }
+  ]
+ },
+ {
+  "id": 542,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stray space: 'inaccu rate'."
+   },
+   {
+    "type": "bad_explanation",
+    "detail": "Explanation only restates option C; no reasoning for why A, B, D are worse (D in particular is plausible)."
+   }
+  ]
+ },
+ {
+  "id": 543,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors (env vars, first assistant message, prepend to every user message) are obviously wrong; basic system-prompt recall with no task statement in the guide."
+   }
+  ]
+ },
+ {
+  "id": 544,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "C (system prompt instruction to avoid openers) is the commonly documented fix; keyed D (prefill) is debatable and requires authoring an opening for every turn."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Assistant-message prefill is not supported on the latest Claude models, so keying it as 'most effective' is outdated. Topic (response style/prefill) maps to no task statement."
+   }
+  ]
+ },
+ {
+  "id": 545,
+  "ts": "2.5",
+  "scenario": 4,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 546,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 547,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 548,
+  "ts": "2.3",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 549,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Question asks what helps Claude 'understand what parameter values to provide'; Anthropic docs and guide 2.1 put descriptions (C) first. B's schema constraints only enforce when strict mode is on, which the explanation assumes ('enforced at schema level before the tool is called'). B and C both defensible."
+   }
+  ]
+ },
+ {
+  "id": 550,
+  "ts": "2.4",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, C, D are fabricated MCP features (built-in retry, binary protocol, auto auth/rate limiting); B is obvious."
+   }
+  ]
+ },
+ {
+  "id": 551,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Option D: 'retry_safe: truefor' missing space."
+   }
+  ]
+ },
+ {
+  "id": 552,
+  "ts": "5.2",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 553,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 554,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Key B (missing required param -> JSON-RPC protocol error) follows MCP spec 2025-06-18; the 2025-11-25 spec revision (SEP-1303) says input validation errors should be returned as tool execution errors (isError: true) so the model can self-correct, which makes D correct. Version-dependent; pin the spec version or rework."
+   }
+  ]
+ },
+ {
+  "id": 555,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Keyed C says return errors 'as normal tool output', which conflicts with the guide's MCP isError flag pattern (2.2) and with ids 508/509 in this chunk where non-flagged errors are marked wrong. Reword C to 'structured error with isError: true, error type, retryability, and actionable context'."
+   }
+  ]
+ },
+ {
+  "id": 556,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stray spaces before commas: 'discover_articles(topic) , analyze_article(id) ,'."
+   }
+  ]
+ },
+ {
+  "id": 557,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 558,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 559,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stray spaces: '} .' and 'improvement ?'; explanation has 'isRetryableboolean'."
+   },
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 514. Both key 'structured error metadata with retryable flag' to stop wasted retries on lookup_order/process_refund errors."
+   }
+  ]
+ },
+ {
+  "id": 560,
+  "ts": "2.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "formatting",
+    "detail": "Stray spaces: 'lookup_order ,' and 'process_refund ,'."
+   }
+  ]
+ },
+ {
+  "id": 561,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 562,
+  "ts": "1.1",
+  "scenario": 1,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 563,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Pure recall; A, C, D are obviously wrong meanings of stop_reason 'tool_use'."
+   }
+  ]
+ },
+ {
+  "id": 564,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 565,
+  "ts": "1.3",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 566,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Guide's anti-pattern is parsing natural-language signals in the model's OUTPUT, not stating stopping conditions in the system prompt (keyed B conflates them). Option C (terminate when no tool calls present) is presented as an alternative anti-pattern but is essentially equivalent to checking stop_reason. Reword B to 'parsing the assistant text for phrases like \"done\"'."
+   }
+  ]
+ },
+ {
+  "id": 567,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 568,
+  "ts": "5.2",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 517. Same escalation-trigger concept with the same distractor set (sentiment, N failed attempts, self-reported confidence)."
+   }
+  ]
+ },
+ {
+  "id": 569,
+  "ts": "1.5",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "contradicts_guide",
+    "detail": "Keyed D says PostToolUse 'can inspect results but cannot modify them', but guide 1.5 explicitly teaches PostToolUse hooks that 'intercept tool results for transformation' and normalize data formats. Explanation is self-contradictory (cites 'data normalization')."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "No option is fully correct: B correctly says PostToolUse can transform results but wrongly says PreToolUse cannot modify inputs; D gets PreToolUse right but PostToolUse wrong. Rewrite so one option says Pre can block/modify input and Post can transform results."
+   }
+  ]
+ },
+ {
+  "id": 570,
+  "ts": "1.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 513. Both ask for the primary loop-termination mechanism with stop_reason 'end_turn' as the key and text/iteration-cap distractors."
+   }
+  ]
+ },
+ {
+  "id": 571,
+  "ts": "5.3",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "wrong_key",
+    "detail": "Guide 2.2/5.3: 'Having subagents implement local recovery for transient failures and only propagate errors they cannot resolve' - that is option C (subagent handles transient, coordinator handles the rest). Keyed B (all retry in coordinator) contradicts this."
+   },
+   {
+    "type": "contradicts_guide",
+    "detail": "Explanation claims subagent-level retry is hidden control flow that should be avoided, the opposite of the guide's local-recovery pattern. Also reword C's 'split evenly'."
+   }
+  ],
+  "suggested_key": "C"
+ },
+ {
+  "id": 572,
+  "ts": "3.3",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Rule frontmatter field is 'paths:' (guide 3.3: paths: [\"terraform/**/*\"]), not 'globs:'. Fix option C and explanation."
+   }
+  ]
+ },
+ {
+  "id": 573,
+  "ts": "5.4",
+  "scenario": 2,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 574,
+  "ts": "3.2",
+  "scenario": 2,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "inaccurate_fact",
+    "detail": "Keyed B claims skills have 'their own system prompts' and are composable agentic units vs commands as 'simple prompt shortcuts'. In current Claude Code, custom commands are merged into skills (.claude/commands/x.md and .claude/skills/x/SKILL.md both create /x); skills add SKILL.md frontmatter (context: fork, allowed-tools, argument-hint) and supporting files. C is partly defensible. Rewrite around guide 3.2 frontmatter features."
+   }
+  ]
+ },
+ {
+  "id": 575,
+  "ts": "3.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A (secrets), C (codebase copy), D (session logs) are absurd."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Explanation shows '@import ./docs/architecture.md'; actual CLAUDE.md import syntax is '@docs/architecture.md' (no 'import' keyword)."
+   }
+  ]
+ },
+ {
+  "id": 576,
+  "ts": "2.5",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, C, D are fabricated distinctions (file size, binary, identical); B is obvious."
+   }
+  ]
+ },
+ {
+  "id": 577,
+  "ts": "4.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors use absolutes ('always', 'linearly', 'as many as possible'); pure recall of the 2-4 number."
+   }
+  ]
+ },
+ {
+  "id": 578,
+  "ts": "4.3",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 530. Same question: most reliable way to guarantee schema-compliant JSON -> tool use with JSON schema."
+   },
+   {
+    "type": "inaccurate_fact",
+    "detail": "Explanation says 'the SDK validates this... invalid JSON fails validation before Claude can return it'; schema conformance is only guaranteed with strict tool use, not by SDK-side validation."
+   }
+  ]
+ },
+ {
+  "id": 579,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, C, D are obviously poor (restart conversation, raise temperature, smaller model fixes JSON)."
+   }
+  ]
+ },
+ {
+  "id": 580,
+  "ts": "4.4",
+  "scenario": 6,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A (grammar vs spelling), C (equivalent), D are absurd; B is obvious."
+   }
+  ]
+ },
+ {
+  "id": 581,
+  "ts": "4.5",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Distractors are fabricated limits (no Claude 3 support, 1,000-message minimum, no system prompts); B is obvious. Claude 3 reference is also dated."
+   }
+  ]
+ },
+ {
+  "id": 582,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 543. Both test 'put persistent persona/behaviour in the system prompt'."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, C, D are obviously wrong; basic system-prompt recall with no task statement in the guide."
+   }
+  ]
+ },
+ {
+  "id": 583,
+  "ts": "none",
+  "scenario": null,
+  "verdict": "remove",
+  "issues": [
+   {
+    "type": "out_of_scope",
+    "detail": "Chain-of-thought cost/latency trade-off is not in any task statement; distractor C references Claude 3 Opus model tiers (model comparison, out of scope)."
+   },
+   {
+    "type": "give_away",
+    "detail": "A, C, D are absolute or fabricated claims."
+   }
+  ]
+ },
+ {
+  "id": 584,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A (list order) and D (parameter count) are absurd; recall of a single guide sentence."
+   }
+  ]
+ },
+ {
+  "id": 585,
+  "ts": "2.4",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 532. Same project .mcp.json vs user ~/.claude.json scoping question."
+   },
+   {
+    "type": "formatting",
+    "detail": "Stem refers to 'the team MCP server' and personal servers without any setup context (explanation mentions an 'internal database MCP server' not in the stem); appears lifted from a scenario."
+   }
+  ]
+ },
+ {
+  "id": 586,
+  "ts": "2.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "duplicate",
+    "detail": "Near-duplicate of 559. Same errorCategory/isRetryable structured-error answer."
+   },
+   {
+    "type": "give_away",
+    "detail": "C (return null) and D (fabricate a plausible result) are absurd."
+   }
+  ]
+ },
+ {
+  "id": 587,
+  "ts": "2.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, B, D use absolutes/arbitrary thresholds; C is the only hedged option. Weak tie to guide task statements."
+   }
+  ]
+ },
+ {
+  "id": 588,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Definitional recall; A, C, D are obviously wrong."
+   }
+  ]
+ },
+ {
+  "id": 589,
+  "ts": "5.2",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, C, D are fabricated (extra API calls, premium tier); B is obvious."
+   }
+  ]
+ },
+ {
+  "id": 590,
+  "ts": "5.6",
+  "scenario": 3,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "Definitional recall; B is the only option mentioning claims linked to sources."
+   }
+  ]
+ },
+ {
+  "id": 591,
+  "ts": "5.1",
+  "scenario": null,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "give_away",
+    "detail": "A, C, D are fabricated/absurd; B is obvious."
+   }
+  ]
+ },
+ {
+  "id": 592,
+  "ts": "1.2",
+  "scenario": 3,
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": 593,
+  "ts": "2.1",
+  "scenario": 1,
+  "verdict": "fix",
+  "issues": [
+   {
+    "type": "ambiguous",
+    "detail": "Stem calls get_customer and lookup_order 'similarly-named' (they are not). Given that premise, A (rename to be more distinct) is also guide-backed (2.1: renaming tools to eliminate overlap). Remove 'similarly-named' and describe minimal/overlapping descriptions as in the official sample Q2."
+   }
+  ]
+ },
+ {
+  "id": 594,
+  "ts": "4.5",
+  "scenario": 5,
+  "verdict": "ok",
+  "issues": []
+ }
+]

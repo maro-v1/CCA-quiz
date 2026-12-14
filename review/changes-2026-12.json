@@ -1,0 +1,3639 @@
+[
+ {
+  "id": 1,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Reframed in Scenario 3 and replaced strawman distractors (execute all tools, fallback model, store history) with plausible design mistakes; key unchanged."
+ },
+ {
+  "id": 2,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Key and explanation made the orchestrator the retrier and ignored structured propagation; rewrote in Scenario 3 so the subagent retries transient errors locally and propagates only unresolved errors with context and partial results; replaced strawman distractors."
+ },
+ {
+  "id": 3,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Overlapped Q62 and its explanation taught a hard iteration cap as the primary mechanism; rewrote to test a different 1.1 anti-pattern (treating assistant text content as the completion signal) with stop_reason as the key."
+ },
+ {
+  "id": 4,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt-injection / trust boundaries are not in any task statement of the guide. / duplicate: Same concept as Q82 and Q94."
+ },
+ {
+  "id": 5,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: 'Minimal footprint' is a named-principle recall item not in the guide; pure definition trivia."
+ },
+ {
+  "id": 6,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Explanation listed self-reported confidence as a valid trigger and distractors were absurd; rewrote as a Scenario 1 case testing the 'inability to make meaningful progress' trigger against repeat lookups, unverified refunds, and sentiment-based escalation."
+ },
+ {
+  "id": 7,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q68 (parallel subagents via multiple Task calls in one response), which is the guide-specific version; Q471 also covers this."
+ },
+ {
+  "id": 8,
+  "action": "unchanged"
+ },
+ {
+  "id": 9,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Overlaps Q1/Q14 role definitions with strawman distractors; scoped per-subagent tool sets are tested by rewritten Q80 and by Q101/Q537."
+ },
+ {
+  "id": 10,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Generic logging/tracing best practice; no task statement covers observability tooling (guide only mentions coordinator routing for observability, 1.2)."
+ },
+ {
+  "id": 11,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Definition recall of the 'evaluator-optimiser' pattern name, which the guide never uses; nearest content (1.2 iterative refinement, 4.6 independent review) isn't tested by this stem. / give_away: A, C, D are unrelated definitions."
+ },
+ {
+  "id": 12,
+  "action": "unchanged"
+ },
+ {
+  "id": 13,
+  "action": "unchanged"
+ },
+ {
+  "id": 14,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q1 (orchestrator vs subagent roles), which was rewritten and kept; Q230 also covers this."
+ },
+ {
+  "id": 15,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Rate-limit framing is out of scope and duplicates Q93; transient-error handling with errorCategory/isRetryable is already covered by Q98, Q379, Q382, Q559 and rewritten Q2/Q51."
+ },
+ {
+  "id": 16,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Key was the longest, only hedged option and distractors were strawmen; reframed in Scenario 4 around a tool-call interception hook versus prompt rules, few-shot examples, and an after-the-fact PostToolUse check of comparable length."
+ },
+ {
+  "id": 17,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Runtime permission-claim / trust-hierarchy safety behaviour is not in the guide; also confusing since in the SDK the orchestrator's prompt IS the subagent's user turn."
+ },
+ {
+  "id": 18,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Horizontal scaling, stateless workers, Redis, pod restarts = hosting/infrastructure, out of scope."
+ },
+ {
+  "id": 19,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Trivial: only A is a retrieval tool for live data; tests nothing in the guide."
+ },
+ {
+  "id": 20,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Temperature/sampling is not in the guide (model-internals adjacent); key is contestable — guide attributes inconsistent output to vague instructions and fixes it with explicit criteria/few-shot (4.1/4.2)."
+ },
+ {
+  "id": 21,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Model routing for token cost is a pricing/model-comparison topic, both out of scope; no task statement covers it."
+ },
+ {
+  "id": 22,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Definition trivia ('map-reduce'); A, C, D are nonsense definitions. / out_of_scope: Pattern-name recall not in the guide."
+ },
+ {
+  "id": 23,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Generic memory-type recall centred on vector stores (embedding/vector DB topics out of scope); guide's persistence content (scratchpad files, manifests, 5.4) isn't tested. / give_away: D (model weights) and C are strawmen."
+ },
+ {
+  "id": 24,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Single-agent vs multi-agent sizing is not a guide skill and distractors were strawmen; 1.6 decomposition choices are covered by Q12, Q73, Q74, Q448, Q455."
+ },
+ {
+  "id": 25,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Key relied on uncalibrated confidence thresholds as a gate trigger; valid escalation triggers are covered by rewritten Q6 and by Q45, Q46, Q517, Q589."
+ },
+ {
+  "id": 26,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 27,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Replaced clearly inferior distractors with plausible mistakes (shared store bypassing the coordinator, role confusion, assumed context inheritance); key unchanged."
+ },
+ {
+  "id": 28,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "duplicate of #2 (local retry of transient failures)",
+  "previously": "formatting"
+ },
+ {
+  "id": 29,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 30,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 31,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 32,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 33,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 34,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 35,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 36,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 37,
+  "action": "rewritten",
+  "stage": "verify",
+  "reason": "explanation/stem fix"
+ },
+ {
+  "id": 38,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 39,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 40,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 41,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 42,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 43,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 44,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 45,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 46,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 47,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 48,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 49,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 50,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "B and D were both defensible and D did not actually enforce user confirmation; rewrote D so the execution token is issued only after the user approves the preview, making it the only option that guarantees both requirements, and corrected the explanation of B."
+ },
+ {
+  "id": 51,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "C and D were both guide-aligned and the explanation dismissed isRetryable metadata; merged local transient retry with structured errorCategory/isRetryable errors in the key and turned D into raw unstructured error text."
+ },
+ {
+  "id": 52,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: General conversational clarification about conflicting user preferences (investment advice); no task statement covers it. Guide's 5.2 ambiguity content is about multiple customer matches and policy gaps."
+ },
+ {
+  "id": 53,
+  "action": "unchanged"
+ },
+ {
+  "id": 54,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Ambiguous (A and D described the same hybrid) and neither option was guide-aligned; 5.1 is heavily covered and the persistent-facts approach is tested by Q47, Q218, Q220, Q414."
+ },
+ {
+  "id": 55,
+  "action": "unchanged"
+ },
+ {
+  "id": 56,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Trivial: system prompt vs env vars/first assistant message; no task statement tests where to put tone guidelines. / formatting: Stem repeats its question sentence after a blank line (e.g. '...most effective?\\n\\nWhich approach is most effective?'); drop the trailing duplicate."
+ },
+ {
+  "id": 57,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Response-opening style is not in the guide; temperature/prefill are not syllabus topics. / inaccurate_fact: Key relies on assistant prefill, which is incompatible with extended thinking and is not supported on some recent Claude models; presenting it as 'most effective' over system-prompt instructions is contestable."
+ },
+ {
+  "id": 58,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Injecting webhook events into a chat is not covered by any task statement; A (system prompt) vs D is debatable with no guide basis."
+ },
+ {
+  "id": 59,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Clarifying-question vs stated-assumption UX trade-off is not in the guide. / duplicate: Near-duplicate of Q60."
+ },
+ {
+  "id": 60,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Same UX topic, not in the guide. / duplicate: Near-duplicate of Q59."
+ },
+ {
+  "id": 61,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of 601 (same item set): same proposal (fixed get_customer -> lookup_order -> process_refund script replacing the agentic loop) and same lesson; 61's key is 601's option A almost verbatim. Concept is also covered by 384 and 562. Keep 601, which adds the prerequisite-gate angle.",
+  "previously": "rewritten"
+ },
+ {
+  "id": 62,
+  "action": "unchanged"
+ },
+ {
+  "id": 63,
+  "action": "unchanged"
+ },
+ {
+  "id": 64,
+  "action": "unchanged"
+ },
+ {
+  "id": 65,
+  "action": "unchanged"
+ },
+ {
+  "id": 66,
+  "action": "unchanged"
+ },
+ {
+  "id": 67,
+  "action": "unchanged"
+ },
+ {
+  "id": 68,
+  "action": "unchanged"
+ },
+ {
+  "id": 69,
+  "action": "unchanged"
+ },
+ {
+  "id": 70,
+  "action": "unchanged"
+ },
+ {
+  "id": 71,
+  "action": "unchanged"
+ },
+ {
+  "id": 72,
+  "action": "unchanged"
+ },
+ {
+  "id": 73,
+  "action": "unchanged"
+ },
+ {
+  "id": 74,
+  "action": "unchanged"
+ },
+ {
+  "id": 75,
+  "action": "unchanged"
+ },
+ {
+  "id": 76,
+  "action": "unchanged"
+ },
+ {
+  "id": 77,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Pure recall of tool-definition fields with absurd distractors; duplicates Q254/Q263."
+ },
+ {
+  "id": 78,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Same concept as Q98 (structured error metadata for validation failures), the scenario-based guide-aligned version; distractors were strawmen."
+ },
+ {
+  "id": 79,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: MCP host/client/server protocol architecture is not a task statement (2.4 covers configuration/scoping, not protocol internals). / give_away: C and D are absurd."
+ },
+ {
+  "id": 80,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "'MCP tool scoping' is not a real feature; key now restricts the subagent's tools via its AgentDefinition, framed in Scenario 3, with tool_choice and few-shot misconceptions replacing strawman distractors."
+ },
+ {
+  "id": 81,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Recall-only with absurd distractors; tool descriptions as the primary selection mechanism are tested in scenario form by Q44, Q217, Q593 and as recall by Q255/Q584."
+ },
+ {
+  "id": 82,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt injection is not in the guide. / duplicate: Duplicates Q4 and Q94."
+ },
+ {
+  "id": 83,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Trivial: querying a read-only dashboard is obviously not a write use case; no task statement tested."
+ },
+ {
+  "id": 84,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Idempotency is generic API design, not in the guide. / give_away: A, C, D are strawmen."
+ },
+ {
+  "id": 85,
+  "action": "unchanged"
+ },
+ {
+  "id": 86,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Acronym trivia (MCP = Model Context Protocol); tests no judgment."
+ },
+ {
+  "id": 87,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Trivial enum recall duplicating Q401; the guide's enum patterns ('other' + detail, 'unclear') are covered by Q421 and Q427."
+ },
+ {
+  "id": 88,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Trivial sequential-dependency recall with strawman distractors; tool chaining is covered by Q242 and model-driven next-step selection by Q562 and rewritten Q61."
+ },
+ {
+  "id": 89,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Distractors were strawmen and the guide nuance was untested; rewrote in Scenario 1 to test distinguishing access failures from valid empty results."
+ },
+ {
+  "id": 90,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Credentials recall with strawman distractors; ${VAR} expansion in project .mcp.json is already tested by Q103 and server-side env vars by Q274."
+ },
+ {
+  "id": 91,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Tool schema versioning/deprecation is generic API lifecycle design, not in the guide."
+ },
+ {
+  "id": 92,
+  "action": "unchanged"
+ },
+ {
+  "id": 93,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Rate-limit framing is out of scope and duplicates Q15; structured transient-error metadata is covered by Q98, Q379, Q559 and rewritten Q2/Q51."
+ },
+ {
+  "id": 94,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt-injection definition recall; not in the guide. / duplicate: Duplicates Q4 and Q82."
+ },
+ {
+  "id": 95,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 96,
+  "action": "unchanged"
+ },
+ {
+  "id": 97,
+  "action": "unchanged"
+ },
+ {
+  "id": 98,
+  "action": "unchanged"
+ },
+ {
+  "id": 99,
+  "action": "unchanged"
+ },
+ {
+  "id": 100,
+  "action": "unchanged"
+ },
+ {
+  "id": 101,
+  "action": "unchanged"
+ },
+ {
+  "id": 102,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote explanation: Option D does not achieve the same result, since with tool_choice auto the model can still answer in text (reviewer correct)."
+ },
+ {
+  "id": 103,
+  "action": "unchanged"
+ },
+ {
+  "id": 104,
+  "action": "unchanged"
+ },
+ {
+  "id": 105,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 106,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: reviewer is right that the guide's answer is Read + Write, but correcting it makes it a near-duplicate of 524, which already tests Read + Write when Edit cannot find a unique anchor (with long old_string and replace_all distractors)."
+ },
+ {
+  "id": 107,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: trivial recall with absurd distractors and a near-verbatim duplicate of 290 (primary purpose of CLAUDE.md)."
+ },
+ {
+  "id": 108,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "duplicate of #496 (/memory diagnosis)",
+  "previously": "rewritten"
+ },
+ {
+  "id": 109,
+  "action": "unchanged"
+ },
+ {
+  "id": 110,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rekeyed and rewrote: glob scoping lives in .claude/rules/ files with paths: frontmatter, not in CLAUDE.md (reviewer correct); replaced absurd distractors with plausible scoping mistakes."
+ },
+ {
+  "id": 111,
+  "action": "unchanged"
+ },
+ {
+  "id": 112,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. The guide mentions extended thinking only as inferior to independent review (4.6). / give_away: Distractors (all tasks, variable renames, boilerplate) are obviously wrong."
+ },
+ {
+  "id": 113,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: original key wrongly required the server to be running beforehand (stdio servers are launched by Claude Code); now tests .mcp.json scope and discovery at connection time with plausible distractors."
+ },
+ {
+  "id": 114,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: original was trivial recall with absurd distractors and overlapped 118/146; now tests the allowed-tools frontmatter bullet of 3.2."
+ },
+ {
+  "id": 115,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote and rekeyed: CLAUDE.md is guidance, not enforcement (reviewer correct); key is now a PreToolUse hook, with CLAUDE.md variants and a slash command as distractors; ts moved to 1.5 (hooks over prompt enforcement)."
+ },
+ {
+  "id": 116,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: replaced absurd distractors (max_tokens, copy all files, split repo) with plausible exploration mistakes; now tests incremental Grep-then-Read exploration (2.5) rather than duplicating crowded 5.4 items."
+ },
+ {
+  "id": 117,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: git-branch-via-Bash was trivial recall with a non-existent 'FileWrite' tool; now tests Glob for name-pattern matching (guide example **/*.test.tsx), which had no scenario item."
+ },
+ {
+  "id": 118,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: original duplicated 146 and official sample Q4 with absurd distractors; now tests the argument-hint bullet of 3.2."
+ },
+ {
+  "id": 119,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: removed the doubtful '-p + slash command' key and absurd distractors; key is now -p with --output-format json and --json-schema, distractors are realistic CI mistakes."
+ },
+ {
+  "id": 120,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: duplicate of 107/290 (CLAUDE.md persists across sessions) with absurd distractors; the user vs project nuance is tested by rewritten 122 and by 142."
+ },
+ {
+  "id": 121,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: trivial recall (Read reads files) with absurd distractors and an inaccurate explanation (Claude Code has a WebFetch tool); Read usage is covered by 456, 524, 576."
+ },
+ {
+  "id": 122,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: replaced absurd distractors (Slack, .env) and now tests the user-level vs project-level CLAUDE.md distinction the reviewer said was missing."
+ },
+ {
+  "id": 123,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Model comparison ('which model is most capable'), which is on the guide's out-of-scope list. It's also time-sensitive and lists the retired 'Claude Instant'."
+ },
+ {
+  "id": 124,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (permission prompts/modes aren't a task statement). / inaccurate_fact: By default Claude Code asks permission for any Bash command that isn't allow-listed, not only 'destructive or ambiguous' ones. The 'prefer reversible actions' rationale is invented."
+ },
+ {
+  "id": 125,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: /compact recall duplicates 297 and the scenario item 573; distractors were absurd."
+ },
+ {
+  "id": 126,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote: original keyed Write for 'modify' (Edit is the targeted tool), used the non-existent name 'FileWrite', and had absurd distractors; now a scenario on Edit vs Write vs Bash."
+ },
+ {
+  "id": 127,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 128,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 129,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 130,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 131,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 132,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Tightened stem: removed the sentence that stated the answer's rationale and the unrelated severity-inconsistency lead-in; Option D now uses the guide's 'only report high-confidence findings' anti-pattern; lengths balanced."
+ },
+ {
+  "id": 133,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 134,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 135,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 136,
+  "action": "unchanged"
+ },
+ {
+  "id": 137,
+  "action": "unchanged"
+ },
+ {
+  "id": 138,
+  "action": "unchanged"
+ },
+ {
+  "id": 139,
+  "action": "unchanged"
+ },
+ {
+  "id": 140,
+  "action": "unchanged"
+ },
+ {
+  "id": 141,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rekeyed C -> A and rewrote explanation: personal variants go in ~/.claude/skills/ with a different name (reviewer correct); slightly reworded Option B."
+ },
+ {
+  "id": 142,
+  "action": "unchanged"
+ },
+ {
+  "id": 143,
+  "action": "unchanged"
+ },
+ {
+  "id": 144,
+  "action": "unchanged"
+ },
+ {
+  "id": 145,
+  "action": "unchanged"
+ },
+ {
+  "id": 146,
+  "action": "unchanged"
+ },
+ {
+  "id": 147,
+  "action": "unchanged"
+ },
+ {
+  "id": 148,
+  "action": "unchanged"
+ },
+ {
+  "id": 149,
+  "action": "unchanged"
+ },
+ {
+  "id": 150,
+  "action": "unchanged"
+ },
+ {
+  "id": 151,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of #150 (same situation: bloated monorepo root CLAUDE.md with rules bleeding between packages). #150 keys path-scoped .claude/rules/; this item reaches a different key only because the stem artificially excludes that answer ('using CLAUDE.md configuration'), which invites confusion. Its @import-per-package lesson is already covered by #533.",
+  "previously": "rewritten"
+ },
+ {
+  "id": 152,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Fixed ambiguity: infra/ now also holds non-Terraform files so a directory CLAUDE.md is clearly wrong, and the keyed glob is infra/**/*.tf to match the '.tf only' requirement (reviewer correct)."
+ },
+ {
+  "id": 153,
+  "action": "unchanged"
+ },
+ {
+  "id": 154,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote to a different 3.4 bullet (plan mode for investigation, then direct execution for implementation) because it duplicated 149 (Explore subagent for verbose discovery)."
+ },
+ {
+  "id": 155,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: duplicate of 136 (prose interpreted inconsistently -> 2-3 input/output examples); the other 3.5 bullets are already covered by 494, 505, 157 and 501."
+ },
+ {
+  "id": 156,
+  "action": "unchanged"
+ },
+ {
+  "id": 157,
+  "action": "unchanged"
+ },
+ {
+  "id": 158,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Fixed counts (2 bugs + 5 names = 7; stem said 'three', options said 'eight'); shortened the key so it is not the longest option; tightened explanation."
+ },
+ {
+  "id": 159,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: duplicate of 156 and also of 501 (interview pattern before implementing an unfamiliar caching layer)."
+ },
+ {
+  "id": 160,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "third --json-schema CI item; #41 and #119 cover it"
+ },
+ {
+  "id": 161,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (prompt injection defence). / give_away: Distractors absurd (trust the user, block the word 'ignore'). Programmatic 'sanitisation' is also not a reliable injection defence."
+ },
+ {
+  "id": 162,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. / inaccurate_fact: Anthropic's prompting docs recommend the system prompt for role/context, with task-specific instructions placed in the user turn. 'System prompt is most reliable for task instructions' is not documented guidance."
+ },
+ {
+  "id": 163,
+  "action": "unchanged"
+ },
+ {
+  "id": 164,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: reviewer is right that validate-and-retry is the wrong fix for a JSON syntax error; rekeying to tool_use + schema makes it a duplicate of 191 (and 530/578), and semantic retry is already covered by 193/441."
+ },
+ {
+  "id": 165,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (XML tag delimiters). / give_away: Distractors absurd (fine-tuned on XML, needed for tool use)."
+ },
+ {
+  "id": 166,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (chain-of-thought). / give_away: Distractors absurd."
+ },
+ {
+  "id": 167,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (sampling temperature). / inaccurate_fact: Claude's default temperature is 1.0, not 0.7, and the range is 0-1, so 2.0 isn't valid. Temperature 0 isn't fully deterministic either."
+ },
+ {
+  "id": 168,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (role prompting). / give_away: Distractors absurd (unlock hidden capabilities, bypass safety)."
+ },
+ {
+  "id": 169,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "duplicate of #364 (question placement after long document)",
+  "previously": "rewritten"
+ },
+ {
+  "id": 170,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. / give_away: Distractors are joke options (negative numbers, negative tone)."
+ },
+ {
+  "id": 171,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: reviewer is right that 'schema in prompt + validate' is not the most reliable mechanism, but rekeying to tool_use + schema duplicates 191/424/578, and forced tool_choice is already tested by 102/249/440."
+ },
+ {
+  "id": 172,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (ablation testing of prompts)."
+ },
+ {
+  "id": 173,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: generic item with absurd distractors and an inaccurate explanation (system-prompt caching, truncation); each 5.1 skill (trimming tool output, case facts, position effects) already has scenario items (381, 510, 47, 220, 38)."
+ },
+ {
+  "id": 174,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (output markdown styling). / give_away: Distractors absurd (use a different model, raise temperature)."
+ },
+ {
+  "id": 175,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (extended-thinking prompting). / ambiguous: Anthropic's extended-thinking tips discourage prescriptive step-by-step guidance in general, so A is as defensible as C. The claim that CoT instructions 'interfere' is not documented."
+ },
+ {
+  "id": 176,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (assistant prefill). / inaccurate_fact: Prefilling is not supported on recent Claude models, and it doesn't 'force JSON output mode'. The guide's structured-output mechanism is tool_use."
+ },
+ {
+  "id": 177,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. / inaccurate_fact: The Messages API is stateless and the system prompt is sent with every request, so 'update the system prompt if the API supports it' is a vague, hedged key."
+ },
+ {
+  "id": 178,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (prompt evaluation methodology / LLM-as-judge)."
+ },
+ {
+  "id": 179,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. / give_away: Distractors use absolute 'always/no impact' wording; the hedged option is obviously correct."
+ },
+ {
+  "id": 180,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "contradicts_guide: Says the system prompt is where policy is 'most reliably enforced'. The guide (1.4/1.5) says guaranteed compliance needs programmatic enforcement, not prompts. / bad_explanation: 'Post-processing alone misses what Claude says' makes no sense: post-processing inspects exactly what Claude says. / out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (content-policy moderation)."
+ },
+ {
+  "id": 181,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 182,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. (instruction drift over many turns). / ambiguous: The key (inject user-role reminders) is undocumented; D is equally defensible. It also conflicts with 183, which calls reminder injection a symptom fix."
+ },
+ {
+  "id": 183,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Maps to no task statement in the guide (general prompt-engineering knowledge, not in the syllabus or out-of-scope list); tests nothing on the exam. / ambiguous: The key (replace rules with few-shot examples) vs A (reminders) is debatable and contradicts 182's key, which says reminders are the best fix for the same drift symptom."
+ },
+ {
+  "id": 184,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Speculates about model internals ('attention weakens', 'dilution' of system prompt influence). Model internal architecture is out of scope per the guide, and the keyed cause is not documented behaviour."
+ },
+ {
+  "id": 185,
+  "action": "unchanged"
+ },
+ {
+  "id": 186,
+  "action": "unchanged"
+ },
+ {
+  "id": 187,
+  "action": "unchanged"
+ },
+ {
+  "id": 188,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote to a different 4.2 bullet (few-shot examples enabling generalization to novel patterns) because it duplicated 130 (few-shot for consistent location/issue/fix format)."
+ },
+ {
+  "id": 189,
+  "action": "unchanged"
+ },
+ {
+  "id": 190,
+  "action": "unchanged"
+ },
+ {
+  "id": 191,
+  "action": "unchanged"
+ },
+ {
+  "id": 192,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rewrote explanation: removed the claim that a prompt instruction had already been tried (stem never says so); Options C and D are now faulted for the right reasons; trimmed Option A so the key is not the longest."
+ },
+ {
+  "id": 193,
+  "action": "unchanged"
+ },
+ {
+  "id": 194,
+  "action": "unchanged"
+ },
+ {
+  "id": 195,
+  "action": "unchanged"
+ },
+ {
+  "id": 196,
+  "action": "unchanged"
+ },
+ {
+  "id": 197,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: hedged key is inaccurate (the API returns an error and never silently truncates), and 372 already tests this behaviour with the correct key."
+ },
+ {
+  "id": 198,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: the guide-aligned rewrite the reviewer suggests (persistent case-facts block outside summarized history) would duplicate 47 and 220, which already key exactly that; as written the distractors are absurd."
+ },
+ {
+  "id": 199,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: generic RAG chunk-placement recall with strawman distractors; a fixed version duplicates 364 (document before question) and 38 (key-findings summary first, explicit headers)."
+ },
+ {
+  "id": 200,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Definition of 'hallucination'; trivially answered."
+ },
+ {
+  "id": 201,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt caching: guide only requires knowing it exists; no task statement covers what it is or its benefits."
+ },
+ {
+  "id": 202,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt caching implementation is out of scope. / inaccurate_fact: Prompt caching does not make data 'available' to subagents; each subagent still receives the document in its own prompt. Guide 1.3 teaches explicit context passing in the subagent prompt."
+ },
+ {
+  "id": 203,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: absurd distractors, and the only defensible rewrite (trim verbose tool output) duplicates 510 and 72; 5.1 is already the most heavily covered task statement."
+ },
+ {
+  "id": 204,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Self-consistency/majority-vote is not taught; the guide (sample Q12) actually argues consensus across runs suppresses real findings. Explanation's 'gold standard' claim is unsupported."
+ },
+ {
+  "id": 205,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. 'Context poisoning' term is not in the guide (closest is 5.4 context degradation); B is the only non-absurd option."
+ },
+ {
+  "id": 206,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt caching eligibility is an implementation detail. / inaccurate_fact: Not unique to system prompts: cache_control can also be placed on tools and message content blocks."
+ },
+ {
+  "id": 207,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Replaced strawman distractors (raise temperature, answer from memory) with guide anti-patterns (vague 'be conservative', self-reported confidence, cross-role tool); framed in scenario 3 around claim-excerpt mapping."
+ },
+ {
+  "id": 208,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Replaced absurd distractors (max_tokens, delete half the history, temperature 0) with plausible session-management mistakes; stem now states that most prior results are stale so fresh-start-with-summary is unambiguously best (contrasts with 451)."
+ },
+ {
+  "id": 209,
+  "action": "unchanged"
+ },
+ {
+  "id": 210,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: the 'map-reduce' framing invites confusion with the Message Batches API and two distractors were absurd; the guide-aligned rewrite (upstream agents return structured facts instead of verbose output) duplicates 39, and 5.1 is over-covered."
+ },
+ {
+  "id": 211,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: B is the 'all of the good things' option against three obviously weak combos; tests no specific guide judgment."
+ },
+ {
+  "id": 212,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: same problem as kept item 213 but keys few-shot where 213 keys decomposition (and treats few-shot as the wrong answer), so the pair teaches contradictory lessons; decomposition with shared context is already tested by 213 and 69."
+ },
+ {
+  "id": 213,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 214,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 215,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Keyed same-session self-critique contradicted 4.6 (independent review beats self-review) and few-shot was a defensible rival; stem now says few-shot is already in place, key is an independent review instance, and same-session self-review becomes a distractor."
+ },
+ {
+  "id": 216,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 217,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 218,
+  "action": "unchanged"
+ },
+ {
+  "id": 219,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Keyed answer is semantic embeddings/vector retrieval, an out-of-scope topic (embeddings/vector DB). / ambiguous: 85k tokens fits in context; guide 5.1 favours extracting persistent structured facts/conclusions; B ('progressive summarization capturing key conclusions') and D are defensible, and the explanation's dismissal of B contradicts B's own wording."
+ },
+ {
+  "id": 220,
+  "action": "unchanged"
+ },
+ {
+  "id": 221,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: near-duplicate of kept item 38 (scenario 3, synthesis misses middle of aggregated input, fix = key-findings summary first plus section headers); the give-away was not worth rewriting into a third copy alongside 355/588."
+ },
+ {
+  "id": 222,
+  "action": "unchanged"
+ },
+ {
+  "id": 223,
+  "action": "unchanged"
+ },
+ {
+  "id": 224,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: near-duplicate of kept item 452 (scenario 4, long exploration gives inconsistent answers, fix = scratchpad file); the give-away option lengths made it the weaker of the two."
+ },
+ {
+  "id": 225,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Original was ambiguous (scratchpad key vs restart-with-summary, which 1.7/5.4 endorse) and duplicated 452; retargeted to the 5.4 skill of summarizing a phase before spawning next-phase subagents, with distractors that are clearly wrong."
+ },
+ {
+  "id": 226,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of #489 (same situation: ~97% aggregate accuracy, plan to cut human review; same lesson: validate accuracy per document type and field first). The lesson is also covered by #650 and #661.",
+  "previously": "rewritten"
+ },
+ {
+  "id": 227,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Shortened the correct option to distractor length and replaced weak distractors (token cost, maintenance) with plausible misconceptions about confidence routing."
+ },
+ {
+  "id": 228,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: near-duplicate of kept item 457 (scenario 3, unattributed claims, fix = structured claim-source mappings preserved through synthesis)."
+ },
+ {
+  "id": 229,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. ReAct/MRKL/ReWOO taxonomy; the claim that 'Claude primarily uses ReAct' is not documented."
+ },
+ {
+  "id": 230,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: definition-level recall that duplicates kept items 1 and 14 (orchestrator decomposes, delegates and synthesizes); hub-and-spoke routing is tested in scenario form by 33."
+ },
+ {
+  "id": 231,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Tests Claude's behavioural guidelines on checking in, not architecture decisions."
+ },
+ {
+  "id": 232,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Claude's trust/principal hierarchy is safety-training/model-behaviour content, outside the guide."
+ },
+ {
+  "id": 233,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: stem gives away the answer (pure terminology recall); 1.2 is well covered by scenario items 29, 33, 36, 64 and 459."
+ },
+ {
+  "id": 234,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Option D contains the term 'agentic loop' the stem asks for; others are absurd. Pure terminology."
+ },
+ {
+  "id": 235,
+  "action": "unchanged"
+ },
+ {
+  "id": 236,
+  "action": "unchanged"
+ },
+ {
+  "id": 237,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Computer use is explicitly out of scope."
+ },
+ {
+  "id": 238,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. 'Minimal footprint' safety principle; distractors absurd."
+ },
+ {
+  "id": 239,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Sync vs async subagents with callbacks is not how the guide frames subagents (Task tool, results returned to coordinator); distractors absurd."
+ },
+ {
+  "id": 240,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Definition of human-in-the-loop; give-away."
+ },
+ {
+  "id": 241,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Claude's handling of permission claims is safety/model-behaviour content, outside the guide."
+ },
+ {
+  "id": 242,
+  "action": "unchanged"
+ },
+ {
+  "id": 243,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Trivial classification of irreversible actions."
+ },
+ {
+  "id": 244,
+  "action": "unchanged"
+ },
+ {
+  "id": 245,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Sandboxing definition."
+ },
+ {
+  "id": 246,
+  "action": "unchanged"
+ },
+ {
+  "id": 247,
+  "action": "unchanged"
+ },
+ {
+  "id": 248,
+  "action": "unchanged"
+ },
+ {
+  "id": 249,
+  "action": "unchanged"
+ },
+ {
+  "id": 250,
+  "action": "unchanged"
+ },
+ {
+  "id": 251,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP host/client/server roles are protocol architecture, not tested."
+ },
+ {
+  "id": 252,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: MCP transports are hosting/infrastructure detail (out of scope). / inaccurate_fact: Explanation says Streamable HTTP was added in the 2024-11-05 spec; it was introduced in the 2025-03-26 revision."
+ },
+ {
+  "id": 253,
+  "action": "unchanged"
+ },
+ {
+  "id": 254,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Fixed inaccurate premise ('three required fields'; description is optional in the API) and merged the content of duplicate 263 into this item; distractors are now same-length plausible misconceptions."
+ },
+ {
+  "id": 255,
+  "action": "unchanged"
+ },
+ {
+  "id": 256,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. / inaccurate_fact: Messages API tool_result content supports text, image, and document blocks; 'resource (URI reference)' is an MCP content type, and MCP also supports audio, so option B is not cleanly wrong."
+ },
+ {
+  "id": 257,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: duplicate of kept item 235 (isError on tool_result) and also of 386/509; it also mixed the API field is_error with the MCP isError flag."
+ },
+ {
+  "id": 258,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP sampling is not in the guide."
+ },
+ {
+  "id": 259,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP roots are not in the guide."
+ },
+ {
+  "id": 260,
+  "action": "unchanged"
+ },
+ {
+  "id": 261,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: MCP server implementation/state management is hosting/implementation detail, outside the guide."
+ },
+ {
+  "id": 262,
+  "action": "unchanged"
+ },
+ {
+  "id": 263,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: duplicate of 254 (tool definition fields), which now covers the tools array, required fields and the role of description; its explanation also wrongly said description is required."
+ },
+ {
+  "id": 264,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Security hardening of MCP servers that execute shell commands is server implementation/hosting, outside the guide."
+ },
+ {
+  "id": 265,
+  "action": "unchanged"
+ },
+ {
+  "id": 266,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP prompt primitive is not in the guide."
+ },
+ {
+  "id": 267,
+  "action": "unchanged"
+ },
+ {
+  "id": 268,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP notifications are not in the guide."
+ },
+ {
+  "id": 269,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Tool-name casing trivia; the API accepts any [a-zA-Z0-9_-] name and does not mandate snake_case."
+ },
+ {
+  "id": 270,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "duplicate: Near-duplicate of 247 (tool results returned as a user message with tool_result blocks matching tool_use_id)."
+ },
+ {
+  "id": 271,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: stdio process lifecycle is MCP hosting/infrastructure detail."
+ },
+ {
+  "id": 272,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: contested key (not-found lookup keyed as isError, which conflicts with the access-failure vs valid-empty-result distinction); that distinction is already tested unambiguously by 37, 99 and 399, and 2.2 is heavily covered."
+ },
+ {
+  "id": 273,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP tool 'title' field trivia."
+ },
+ {
+  "id": 274,
+  "action": "unchanged"
+ },
+ {
+  "id": 275,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. MCP initialize handshake is protocol internals."
+ },
+ {
+  "id": 276,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. 64-char tool-name limit is pure trivia."
+ },
+ {
+  "id": 277,
+  "action": "unchanged"
+ },
+ {
+  "id": 278,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "No option was correct (MCP servers are not configured under settings.json 'mcpServers'), and a corrected location question would duplicate 103/532/585; retargeted to the uncovered 2.4 skill of choosing community servers over custom ones, using correct .mcp.json/~/.claude.json scoping."
+ },
+ {
+  "id": 279,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Keyed option and explanation had precedence reversed (user does not override project); rewrote as a scenario with the correct precedence and settings.local.json as the personal override."
+ },
+ {
+  "id": 280,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Session cost/plan usage/billing is out of scope (billing, pricing). / inaccurate_fact: Claim that /cost and /stats are aliases for /usage is unverified; /cost is the long-documented session-cost command."
+ },
+ {
+  "id": 281,
+  "action": "unchanged"
+ },
+ {
+  "id": 282,
+  "action": "unchanged"
+ },
+ {
+  "id": 283,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "No option was correct (project MCP servers live in .mcp.json, not .claude/settings.json) and a corrected version would duplicate 103/532/585; retargeted to the uncovered 2.4 skill of enhancing MCP tool descriptions so the agent stops preferring built-in Grep."
+ },
+ {
+  "id": 284,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: generic system-prompt definition that maps to no task statement (ts none) with strawman distractors; the in-scope angle (keyword-sensitive system prompt wording affecting tool selection) is already tested by 95."
+ },
+ {
+  "id": 285,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Token pricing/tokenization is explicitly out of scope."
+ },
+ {
+  "id": 286,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Cache breakpoint limits are prompt-caching implementation detail (out of scope)."
+ },
+ {
+  "id": 287,
+  "action": "unchanged"
+ },
+ {
+  "id": 288,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt caching implementation and cost calculations are out of scope."
+ },
+ {
+  "id": 289,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not on the explicit out-of-scope list but maps to no task statement in the guide; pure recall. Generic safety rationale; distractors absurd."
+ },
+ {
+  "id": 290,
+  "action": "unchanged"
+ },
+ {
+  "id": 291,
+  "action": "unchanged"
+ },
+ {
+  "id": 292,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Explanation wrongly said user settings override project settings; rewrote as a team-sharing scenario with plausible distractors (user settings, settings.local.json, CLAUDE.md) and a corrected explanation."
+ },
+ {
+  "id": 293,
+  "action": "unchanged"
+ },
+ {
+  "id": 294,
+  "action": "unchanged"
+ },
+ {
+  "id": 295,
+  "action": "unchanged"
+ },
+ {
+  "id": 296,
+  "action": "unchanged"
+ },
+ {
+  "id": 297,
+  "action": "unchanged"
+ },
+ {
+  "id": 298,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Reviewer correct: --allowedTools pre-approves tools (no permission prompt); it does not restrict the tool set. Rekeyed to the pre-approval meaning and reframed as a CI scenario with plausible distractors."
+ },
+ {
+  "id": 299,
+  "action": "unchanged"
+ },
+ {
+  "id": 300,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); permission-rule syntax (Bash(git *)) is not in any Domain 3 task statement or the appendix technology list."
+ },
+ {
+  "id": 301,
+  "action": "unchanged"
+ },
+ {
+  "id": 302,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: API key / credential configuration is explicitly out of scope (Claude API authentication; API key details)."
+ },
+ {
+  "id": 303,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Keyed option omitted stream-json and misdescribed the json output as a message with role/content/stop_reason; corrected the values and the json result description, and evened option lengths."
+ },
+ {
+  "id": 304,
+  "action": "unchanged"
+ },
+ {
+  "id": 305,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Keyed option and explanation listed task completion and milestones as Notification triggers (that is the Stop hook); corrected to permission requests and idle input, and made Stop and PreToolUse the distractors."
+ },
+ {
+  "id": 306,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); settings.json 'model' key / model IDs are not in the guide; drifts toward model comparison, which is out of scope."
+ },
+ {
+  "id": 307,
+  "action": "unchanged"
+ },
+ {
+  "id": 308,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); merging of permissions.allow arrays across settings scopes is not covered by the guide."
+ },
+ {
+  "id": 309,
+  "action": "unchanged"
+ },
+ {
+  "id": 310,
+  "action": "unchanged"
+ },
+ {
+  "id": 311,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); /ultrareview product feature is not in the guide; explanation also references separate billing (billing is out of scope)."
+ },
+ {
+  "id": 312,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); permissions deny/allow precedence is not covered by any task statement."
+ },
+ {
+  "id": 313,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); prompt-injection security is not a guide topic. / duplicate: Near-duplicate of 325 (prompt injection definition/mitigation)."
+ },
+ {
+  "id": 314,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); general model safety disposition, not a guide skill. / give_away: Keyed answer is the only reasonable option; distractors are clearly bad."
+ },
+ {
+  "id": 315,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Distractors (extended thinking to guess live data, stale system-prompt values) are absurd; correct answer obvious. / out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); no task statement covers this."
+ },
+ {
+  "id": 316,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); definition of 'grounding'; distractors lean on fine-tuning/Constitutional AI which are out of scope. / duplicate: Near-duplicate of 353 (grounding)."
+ },
+ {
+  "id": 317,
+  "action": "unchanged"
+ },
+ {
+  "id": 318,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: definition recall with absurd distractors; the reviewer's suggested reframe (optional/nullable fields to prevent fabrication) is already tested by 438, 488 and 422."
+ },
+ {
+  "id": 319,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: definition-level item with implausible distractors; the suggested reframe (instructions give inconsistent format, few-shot fixes it) duplicates 130, 188 and 419."
+ },
+ {
+  "id": 320,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); assistant prefill is not in the guide (guide teaches tool_use + JSON schema for structured output); prefill is also unsupported on recent Claude models."
+ },
+ {
+  "id": 321,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); chain-of-thought definition not in guide."
+ },
+ {
+  "id": 322,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); zero-shot CoT definition not in guide."
+ },
+ {
+  "id": 323,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); role prompting definition not in guide."
+ },
+ {
+  "id": 324,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); stop_sequences API param is not in the guide (only stop_reason is)."
+ },
+ {
+  "id": 325,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); prompt-injection defence not a guide topic. / duplicate: Near-duplicate of 313."
+ },
+ {
+  "id": 326,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Constitutional AI / safety training is explicitly on the out-of-scope list."
+ },
+ {
+  "id": 327,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); effect of 'think carefully' wording; also edges into model internals."
+ },
+ {
+  "id": 328,
+  "action": "unchanged"
+ },
+ {
+  "id": 329,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Sampling parameters (top-p vs temperature) are model-internals trivia not in any task statement."
+ },
+ {
+  "id": 330,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: no option offered tool_use (the guide's most reliable method) and the key relied on prefill; the corrected question duplicates 578 and 433."
+ },
+ {
+  "id": 331,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); persona consistency not in guide."
+ },
+ {
+  "id": 332,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: user/assistant role naming is trivial; distractors 'client'/'input' are absurd. / out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); "
+ },
+ {
+  "id": 333,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); generic instruction-formatting advice; not tied to a task statement."
+ },
+ {
+  "id": 334,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); extended thinking only appears in the guide as inferior to independent review (4.6). / inaccurate_fact: Thinking is returned as 'thinking' content blocks in the API response, not <thinking> tags."
+ },
+ {
+  "id": 335,
+  "action": "unchanged"
+ },
+ {
+  "id": 336,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); Anthropic/operator/user trust hierarchy is safety-training material, not in the guide."
+ },
+ {
+  "id": 337,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: stem mixed JSON-schema compliance (tool_use) with format examples, and option B used a non-Claude parameter; once the JSON-schema case is dropped it duplicates the format-consistency few-shot items 419, 439 and 188."
+ },
+ {
+  "id": 338,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); generic behaviour under conflicting instructions."
+ },
+ {
+  "id": 339,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); analysis-before-recommendation ordering is generic CoT advice."
+ },
+ {
+  "id": 340,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); distractors argue via RLHF (out of scope). / bad_explanation: Key says 'has no effect' while explanation concedes studies found minor effects; also correct option is the conspicuous short one."
+ },
+ {
+  "id": 341,
+  "action": "unchanged"
+ },
+ {
+  "id": 342,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Extended-thinking billing/token accounting is pricing detail (out of scope). / inaccurate_fact: The API strips prior-turn thinking blocks from context for most models, so they are not simply re-billed as input as stated."
+ },
+ {
+  "id": 343,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); RAG definition; embeddings/vector-DB details are on the out-of-scope list."
+ },
+ {
+  "id": 344,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Thinking-token billing across turns is pricing detail (out of scope). / inaccurate_fact: Previous-turn thinking blocks are automatically stripped by the API and don't count toward input for most models; keyed claim that they are billed as input when included is misleading."
+ },
+ {
+  "id": 345,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: keyed a hand-rolled 'call the API from inside a tool' answer instead of the Task tool; the corrected version duplicates 564 (coordinator spawns subagents via the Task tool)."
+ },
+ {
+  "id": 346,
+  "action": "unchanged"
+ },
+ {
+  "id": 347,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: keyed definition was inaccurate; the corrected definition (Task-spawned agent with isolated context and restricted tools) duplicates 14 and 565."
+ },
+ {
+  "id": 348,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); multi-agent safety/trust (compromised orchestrator) is safety-training material, not a guide task statement."
+ },
+ {
+  "id": 349,
+  "action": "unchanged"
+ },
+ {
+  "id": 350,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: 'checkpoint' is not a syllabus concept and A vs C was ambiguous; the guide's version (structured state exports plus a manifest loaded on resume) is tested by 464."
+ },
+ {
+  "id": 351,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); 'galaxy-brained' reasoning is safety/alignment terminology, not in the guide."
+ },
+ {
+  "id": 352,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); negative vs positive instructions not in guide."
+ },
+ {
+  "id": 353,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); grounding definition; distractor C relies on embeddings internals. / duplicate: Near-duplicate of 316."
+ },
+ {
+  "id": 354,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); system prompt confidentiality not in guide."
+ },
+ {
+  "id": 355,
+  "action": "unchanged"
+ },
+ {
+  "id": 356,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); generic multi-turn vs single-prompt choice."
+ },
+ {
+  "id": 357,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Definition of hallucination; correct option obvious. / out_of_scope: Not covered by any task statement in the guide (generic/trivia recall); "
+ },
+ {
+  "id": 358,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Streaming API / SSE is explicitly out of scope."
+ },
+ {
+  "id": 359,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt caching implementation details (KV cache) are explicitly out of scope beyond knowing it exists."
+ },
+ {
+  "id": 360,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt-caching minimum token thresholds are out-of-scope implementation detail; also tied to a retired model (Claude 3.5 Sonnet)."
+ },
+ {
+  "id": 361,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt-caching TTL is out-of-scope implementation detail. / ambiguous: A 1-hour TTL option also exists, so B is partially defensible."
+ },
+ {
+  "id": 362,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Token counting is explicitly out of scope."
+ },
+ {
+  "id": 363,
+  "action": "unchanged"
+ },
+ {
+  "id": 364,
+  "action": "unchanged"
+ },
+ {
+  "id": 365,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt-caching usage fields and pricing percentages are out of scope."
+ },
+ {
+  "id": 366,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: cache_control breakpoint placement is prompt-caching implementation detail (out of scope)."
+ },
+ {
+  "id": 367,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Tokenization specifics (tokens-to-words ratio) are explicitly out of scope."
+ },
+ {
+  "id": 368,
+  "action": "unchanged"
+ },
+ {
+  "id": 369,
+  "action": "unchanged"
+ },
+ {
+  "id": 370,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Cache-write pricing and break-even calculation are pricing/prompt-caching details (out of scope)."
+ },
+ {
+  "id": 371,
+  "action": "unchanged"
+ },
+ {
+  "id": 372,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Corrected the status code (400 invalid_request_error, not 422) and evened option lengths so the key is not the longest."
+ },
+ {
+  "id": 373,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: API pricing (input vs output token costs, caching discounts) is explicitly out of scope."
+ },
+ {
+  "id": 374,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Relies on RAG/vector indexing and per-query pricing ('~$3 per query') - embeddings/vector DB and pricing calcs are out of scope; no matching task statement."
+ },
+ {
+  "id": 375,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: near-duplicate of 376 with the opposite conclusion; its explanation dismissed hooks, contradicting 1.5. Kept 376 (rewritten) as the single hook-enforcement item; normalization hooks are covered by 70."
+ },
+ {
+  "id": 376,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of 71 and 512: same $500 refund policy, same prompt-instructions-failing setup, same keyed hook that intercepts outgoing process_refund calls, same distractors (stronger prompt, few-shot, after-the-fact check). The 'vendor server cannot be modified' twist is vestigial because no option offers server-side validation. Keep exactly one of 71/512/376 (71 and 512 also duplicate each other).",
+  "previously": "rewritten"
+ },
+ {
+  "id": 377,
+  "action": "unchanged"
+ },
+ {
+  "id": 378,
+  "action": "unchanged"
+ },
+ {
+  "id": 379,
+  "action": "unchanged"
+ },
+ {
+  "id": 380,
+  "action": "unchanged"
+ },
+ {
+  "id": 381,
+  "action": "unchanged"
+ },
+ {
+  "id": 382,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: near-duplicate of kept item 379 (structured errors with errorCategory/isRetryable), also covered by 559 and 586."
+ },
+ {
+  "id": 383,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: near-duplicate of kept item 377 (structured handoff summary on escalation), also covered by 520."
+ },
+ {
+  "id": 384,
+  "action": "unchanged"
+ },
+ {
+  "id": 385,
+  "action": "unchanged"
+ },
+ {
+  "id": 386,
+  "action": "unchanged"
+ },
+ {
+  "id": 387,
+  "action": "unchanged"
+ },
+ {
+  "id": 388,
+  "action": "unchanged"
+ },
+ {
+  "id": 389,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "A (retry with backoff) was defensible because local recovery from transient errors is endorsed; stem now states the refund outcome is unknown, so blind retry is clearly unsafe and status-check-then-retry is the single best answer."
+ },
+ {
+  "id": 390,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of 554 (same item set): both test the same division (unknown tool / malformed request -> JSON-RPC protocol error; execution failures -> isError result). 554 tests it in an applied setting and adds the not-found nuance, so 390 adds nothing; generic isError concept is also covered by 386 and 235.",
+  "previously": "rewritten"
+ },
+ {
+  "id": 391,
+  "action": "unchanged"
+ },
+ {
+  "id": 392,
+  "action": "unchanged"
+ },
+ {
+  "id": 393,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Distractors were process mechanisms rather than tool-output contents, giving the key away; rewrote all options as competing output designs of comparable length."
+ },
+ {
+  "id": 394,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Composite and monolithic options were indistinguishable; rewrote so the key is a purpose-specific tool with a defined output contract and the 'monolithic' option is clearly a generic mode-switching tool."
+ },
+ {
+  "id": 395,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Removed: near-duplicate of kept item 386 (MCP isError flag for execution failures), also covered by 509."
+ },
+ {
+  "id": 396,
+  "action": "unchanged"
+ },
+ {
+  "id": 397,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: MCP tool-annotation trust is not covered by any task statement in the guide. / ambiguous: D (verify via sandbox behavioural testing) is a form of the verification A requires; A and D overlap."
+ },
+ {
+  "id": 398,
+  "action": "unchanged"
+ },
+ {
+  "id": 399,
+  "action": "unchanged"
+ },
+ {
+  "id": 400,
+  "action": "unchanged"
+ },
+ {
+  "id": 401,
+  "action": "unchanged"
+ },
+ {
+  "id": 402,
+  "action": "unchanged"
+ },
+ {
+  "id": 403,
+  "action": "unchanged"
+ },
+ {
+  "id": 404,
+  "action": "unchanged"
+ },
+ {
+  "id": 405,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "formatting: Options refer to creating/playing a playlist, but the stem never establishes a music-app context. / out_of_scope: Generic conversational-UX question; does not map to any task statement (5.2 covers clarification for multiple customer matches, not this)."
+ },
+ {
+  "id": 406,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Adapting to user expertise level is generic prompt/UX design, not in the syllabus."
+ },
+ {
+  "id": 407,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Pure recall that the system prompt holds persistent instructions; distractors (env vars, first assistant message) are implausible."
+ },
+ {
+  "id": 408,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Key discards history, contradicting complete-history and persistent-facts guidance, and RAG framing edges into vector-DB territory; trimming verbose tool output and fact blocks are covered by Q381, Q510, Q47, Q220."
+ },
+ {
+  "id": 409,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Prompt versioning across conversations is not covered by any task statement."
+ },
+ {
+  "id": 410,
+  "action": "unchanged"
+ },
+ {
+  "id": 411,
+  "action": "unchanged"
+ },
+ {
+  "id": 412,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Response-style/phrase suppression (prefill, temperature) is not in the syllabus."
+ },
+ {
+  "id": 413,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Periodic guideline reinforcement is not a guide technique and no guide-aligned option existed; long-session degradation is covered by Q224, Q452 (scratchpads) and Q208/Q518 (fresh session with summary)."
+ },
+ {
+  "id": 414,
+  "action": "unchanged"
+ },
+ {
+  "id": 415,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Chatbot clarifying-question frequency is generic UX, not mapped to any task statement."
+ },
+ {
+  "id": 416,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Extraction from restaurant images implies vision, which is out of scope. / duplicate: Near-duplicate of 432 (same concept and largely same distractors)."
+ },
+ {
+  "id": 417,
+  "action": "unchanged"
+ },
+ {
+  "id": 418,
+  "action": "unchanged"
+ },
+ {
+  "id": 419,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q439 (few-shot examples for consistent field format, same distractors); Q439 kept."
+ },
+ {
+  "id": 420,
+  "action": "unchanged"
+ },
+ {
+  "id": 421,
+  "action": "unchanged"
+ },
+ {
+  "id": 422,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q488 (return null for unstated fields, same distractors); Q438 also covers nullable fields."
+ },
+ {
+  "id": 423,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q434 (refine prompt on a sample, then batch everything); Q434 kept."
+ },
+ {
+  "id": 424,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q433 (tool_use with input schema for guaranteed structure); Q433 kept."
+ },
+ {
+  "id": 425,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q431 (few-shot examples for skills normalization); Q431 kept."
+ },
+ {
+  "id": 426,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Keyed arbitrary value selection with no reliability evidence and duplicated Q436; conflict annotation is covered by Q26 and by rewritten Q436 (precedence plus conflict_detected)."
+ },
+ {
+  "id": 427,
+  "action": "unchanged"
+ },
+ {
+  "id": 428,
+  "action": "unchanged"
+ },
+ {
+  "id": 429,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Wrong key: no batch cadence can guarantee a same-day deadline when processing may take 24 hours; rewrote with an explicit 6-hour deadline and keyed the synchronous API (the 30-hour cadence calculation is already tested by Q528)."
+ },
+ {
+  "id": 430,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q433 (tool_use with input schema for guaranteed schema compliance), with a pasted heading and garbled scenario blurb in the stem; Q433 kept."
+ },
+ {
+  "id": 431,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 432,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 433,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 434,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 435,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 436,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Partly agree with reviewer: a bare precedence rule silently errs about 10% of the time; key now prefers the specs table and also sets conflict_detected with both values, and the stem states reviewer capacity is limited so C is clearly weaker. Absorbs duplicate Q426."
+ },
+ {
+  "id": 437,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 438,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 439,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 440,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 441,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 442,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 443,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 444,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q445 and named a nonexistent '/fork_session' command; rewrote to test a different 1.7 skill: choosing a fresh session with an injected summary over resumption when prior tool results are stale (contrasts with Q451)."
+ },
+ {
+  "id": 445,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Explanation referred to a nonexistent '/fork_session' command; corrected to the fork_session session option. Kept as the fork-based item; duplicate Q444 was rewritten."
+ },
+ {
+  "id": 446,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 447,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 448,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 449,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 450,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 451,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 452,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 453,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 454,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 455,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 456,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 457,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 458,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 459,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 460,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 461,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "A and B were both defensible (differing only in who surfaced the gap); replaced A with a plausible cross-specialization mistake (analysis agent searching directly) and stripped the pasted heading."
+ },
+ {
+  "id": 462,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Removed the unsupported '15-30K tokens' figure from the explanation, stripped the pasted heading, and replaced the weak 'shared API connection' distractor; key unchanged."
+ },
+ {
+  "id": 463,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q457 (structured claim-source mappings preserved through summarization); Q67 also covers separating content from source metadata."
+ },
+ {
+  "id": 464,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 465,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 466,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Near-duplicate of Q462 (explicit context passing); rewrote to test a different 1.3 knowledge bullet: AgentDefinition descriptions and tool restrictions."
+ },
+ {
+  "id": 467,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 468,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 469,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 470,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 471,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 472,
+  "action": "rewritten",
+  "stage": "verify",
+  "reason": "explanation/stem fix"
+ },
+ {
+  "id": 473,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 474,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 475,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Formatting: replaced the flattened multi-line shell command with an inline code command and condensed the explanation; added a stem constraint (instructions stay CI-specific) so Option D is clearly wrong."
+ },
+ {
+  "id": 476,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 477,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 478,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "A (REVIEW.md, beyond the guide) and D were both defensible, and C was close too; replaced A with a vague 'be conservative' instruction and added a stem constraint that the facts must reach test generation and local sessions, which makes CLAUDE.md the single best answer."
+ },
+ {
+  "id": 479,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Agreed with reviewer (wrong key): few-shot examples are the taught remedy for branch-level coverage gaps; rekeyed from D to A, added to the stem that detailed instructions already exist and are inconsistent, and rewrote the explanation."
+ },
+ {
+  "id": 480,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 481,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 482,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 483,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 484,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Ambiguous (the old key relied on self-reported confidence thresholds) and near-duplicate of Q472's confidence-tag key; rewrote to test the 4.1 skill of replacing confidence-based filtering with explicit report/skip criteria."
+ },
+ {
+  "id": 485,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 486,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Key's mechanism is inaccurate (input over the context limit is rejected, not silently degraded) and position effects made it ambiguous; 5.1 position effects are covered by Q38, Q221, Q588."
+ },
+ {
+  "id": 487,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Ambiguous, and the old key (summarize first) conflicts with summarization losing specific values; rekeyed from B to A (per-section passes plus an integration pass) and replaced the few-shot distractor with same-instance self-review."
+ },
+ {
+  "id": 488,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 489,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 490,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 491,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 492,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 493,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 494,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 495,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 496,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rekeyed C->B per reviewer: /memory is the diagnostic for inconsistent behavior across sessions; removed the inaccurate claim that user-level CLAUDE.md is a higher-priority layer; tightened stem and options."
+ },
+ {
+  "id": 497,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Fixed keyed option to the real /mcp__devops__deploy_checklist format (double underscores) and named the server in the stem; trimmed explanation to 4 sentences. Note: MCP prompts are not named in the guide (marginal scope)."
+ },
+ {
+  "id": 498,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Replaced invalid 'Edit:!/db/migrations/**' syntax in the keyed option with a plain-language Edit deny rule; condensed explanation to 4 sentences. Key unchanged."
+ },
+ {
+  "id": 499,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 500,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 501,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 502,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rekeyed D->B per reviewer: interacting issues belong in one detailed message, sequential iteration is for independent issues; rewrote explanation accordingly."
+ },
+ {
+  "id": 503,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 504,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 505,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 506,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 507,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 508,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 509,
+  "action": "rewritten",
+  "stage": "verify",
+  "reason": "explanation/stem fix"
+ },
+ {
+  "id": 510,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 511,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 512,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "duplicate of #71 (hook blocks >$500 refunds)",
+  "previously": "formatting"
+ },
+ {
+  "id": 513,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 514,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 515,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 516,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 517,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 518,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 519,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 520,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Duplicate of 519 (structured handoff to escalate_to_human); the other 1.4 bullets are already covered by 69/212/213 (multi-concern) and 214 (prerequisite gate), so a rewrite would duplicate again."
+ },
+ {
+  "id": 521,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 522,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 523,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 524,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 525,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of 116 (same item set): both ask how to explain a flow through a large unfamiliar codebase, both key 'Grep for entry points, Read those files, follow imports', and both distractor sets are read-everything / read-docs variants. The 'cross-cutting auth' framing does not change the lesson. Keep 116.",
+  "previously": "rewritten"
+ },
+ {
+  "id": 526,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 527,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 528,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Rekeyed D->A per reviewer: 4-hour windows guarantee the 30-hour SLA with margin while 6h+24h leaves zero buffer; rewrote explanation."
+ },
+ {
+  "id": 529,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 530,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 531,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 532,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 533,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 534,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 535,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 536,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 537,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 538,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "formatting: Category label pasted into stem (e.g. 'Claude Code - ...' / 'Agentic Patterns - ...'); strip it. / out_of_scope: Tests prompt-caching implementation details (cache_control breakpoints, 5-min vs 1-hour TTL, cache hit rates in batches) - explicitly out of scope ('Prompt caching implementation details beyond knowing it exists')."
+ },
+ {
+  "id": 539,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 540,
+  "action": "formatting",
+  "stage": "cleanup",
+  "reason": "removed category heading pasted into stem"
+ },
+ {
+  "id": 541,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Tests CLI trivia beyond the guide (--bare, --append-system-prompt-file, --exclude-dynamic-system-prompt-sections) with a wrong /CLAUDE.md path; CLAUDE.md-as-CI-context is already covered by 41, and -p/--output-format by 43/109/160."
+ },
+ {
+  "id": 542,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of 410 (research assistant losing p-values/sample sizes from papers, same four options); progressive-summarization fact preservation is also covered by 47/220."
+ },
+ {
+  "id": 543,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "give_away: Distractors (env vars, first assistant message, prepend to every user message) are obviously wrong; basic system-prompt recall with no task statement in the guide."
+ },
+ {
+  "id": 544,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "ambiguous: C (system prompt instruction to avoid openers) is the commonly documented fix; keyed D (prefill) is debatable and requires authoring an opening for every turn. / inaccurate_fact: Assistant-message prefill is not supported on the latest Claude models, so keying it as 'most effective' is outdated. Topic (response style/prefill) maps to no task statement."
+ },
+ {
+  "id": 545,
+  "action": "unchanged"
+ },
+ {
+  "id": 546,
+  "action": "unchanged"
+ },
+ {
+  "id": 547,
+  "action": "unchanged"
+ },
+ {
+  "id": 548,
+  "action": "unchanged"
+ },
+ {
+  "id": 549,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Duplicate of 391 (descriptions vs verbose names vs error responses vs schema constraints for parameter values, same option set); keyed answer was also arguably wrong."
+ },
+ {
+  "id": 550,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Replaced fabricated-feature distractors (built-in retry, binary protocol, automatic auth/rate limiting) with plausible misconceptions tied to the guide (description-driven selection, connection-time discovery, isolated context). Key unchanged."
+ },
+ {
+  "id": 551,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 552,
+  "action": "unchanged"
+ },
+ {
+  "id": 553,
+  "action": "unchanged"
+ },
+ {
+  "id": 554,
+  "action": "rewritten",
+  "stage": "verify",
+  "reason": "Explanation does not say how the 404 (user does not exist) differs from the 503 (transient) or why it is an isError result rather than a valid empty result. Without that, it reads as contradicting 89, 399 and 623, where 'no match' is a successful result. Added one sentence that states the bank convention: a by-ID reference to a missing entity is a non-retryable validation error, and a search with no matches is a successful empty result."
+ },
+ {
+  "id": 555,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Reworded keyed option to use the isError flag with structured metadata (was 'normal tool output'), consistent with 508/509; added distractor reasoning to the explanation."
+ },
+ {
+  "id": 556,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 557,
+  "action": "unchanged"
+ },
+ {
+  "id": 558,
+  "action": "unchanged"
+ },
+ {
+  "id": 559,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Near-duplicate of 98 (uniform 'Operation failed' errors fixed with errorCategory/isRetryable metadata, same key) and overlaps 514; 98 is kept."
+ },
+ {
+  "id": 560,
+  "action": "formatting",
+  "stage": "cleanup"
+ },
+ {
+  "id": 561,
+  "action": "unchanged"
+ },
+ {
+  "id": 562,
+  "action": "unchanged"
+ },
+ {
+  "id": 563,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Pure recall of stop_reason 'tool_use' meaning with strawman distractors; already covered by 92/244/246 and by scenario items 49/63."
+ },
+ {
+  "id": 564,
+  "action": "unchanged"
+ },
+ {
+  "id": 565,
+  "action": "unchanged"
+ },
+ {
+  "id": 566,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Anti-pattern identification for loop termination is already covered by 49 and 61 (text parsing) and 62 (iteration cap as primary); keyed option also conflated system-prompt stopping rules with parsing output."
+ },
+ {
+  "id": 567,
+  "action": "unchanged"
+ },
+ {
+  "id": 568,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Duplicate of 517 (same escalation triggers and same sentiment/N-failures/confidence distractors); 5.2 is heavily covered (45, 46, 48, 222, 388, 516, 561)."
+ },
+ {
+  "id": 569,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "No option was correct (PostToolUse can transform results); concept duplicates 281 and 277, which already test PreToolUse vs PostToolUse, and 70/71 cover the guide's scenario uses."
+ },
+ {
+  "id": 570,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Duplicate of 513 and 49 (stop_reason 'end_turn' as primary termination, with text and iteration-cap distractors)."
+ },
+ {
+  "id": 571,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of #2 (also in this set: TS5.3/S3, subagent retries transient timeouts locally and propagates only unresolved errors with attempted query and partial results) and of #28 (same lesson incl. non-transient failures). Option D also mirrors #28's 'dedicated error-handling agent' distractor.",
+  "previously": "rewritten"
+ },
+ {
+  "id": 572,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of #145 (sample Q6 clone: conventions by file type across many directories -> .claude/rules/ with paths globs vs directory CLAUDE.md). The same lesson is also covered by #615, #617 and #629.",
+  "previously": "rewritten"
+ },
+ {
+  "id": 573,
+  "action": "unchanged"
+ },
+ {
+  "id": 574,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Keyed premise is inaccurate (skills do not have their own system prompts; commands and skills share the /name mechanism); the guide's 3.2 skill features are already covered by 140/148 (context: fork), 144 (argument-hint), 141 (personal variants), 146 (project commands) and 138/143 (skills vs CLAUDE.md)."
+ },
+ {
+  "id": 575,
+  "action": "rewritten",
+  "stage": "fix",
+  "reason": "Replaced absurd distractors (secrets, codebase copy, session logs) with plausible misplacements (user-level preferences, monolithic inline standards, on-demand workflow); fixed import syntax from '@import ./path' to '@path'."
+ },
+ {
+  "id": 576,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away recall of Write vs Edit with fabricated distractors; Edit/Write selection is covered by 106, 126 and 524 (Read+Write fallback)."
+ },
+ {
+  "id": 577,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away recall of the 2-4 example count; targeted few-shot examples for ambiguous cases with reasoning are already tested by 181 and 189."
+ },
+ {
+  "id": 578,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Duplicate of 530 (most reliable way to get schema-compliant JSON is tool use with a JSON schema), also 171/191/424; explanation also misstated SDK-side validation."
+ },
+ {
+  "id": 579,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away retry-loop structure; retry-with-error-feedback is already covered by 193, 441 and 493 in scenario form."
+ },
+ {
+  "id": 580,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away syntax vs semantic validation definition; the same distinction is tested in scenario form by 193, 441 and 491."
+ },
+ {
+  "id": 581,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away with fabricated batch limits; batch vs synchronous latency fit is covered by 42, 129 and 594."
+ },
+ {
+  "id": 582,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "duplicate: Near-duplicate of 543. Both test 'put persistent persona/behaviour in the system prompt'. / give_away: A, C, D are obviously wrong; basic system-prompt recall with no task statement in the guide."
+ },
+ {
+  "id": 583,
+  "action": "removed",
+  "stage": "audit",
+  "reason": "out_of_scope: Chain-of-thought cost/latency trade-off is not in any task statement; distractor C references Claude 3 Opus model tiers (model comparison, out of scope). / give_away: A, C, D are absolute or fabricated claims."
+ },
+ {
+  "id": 584,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away recall that descriptions drive tool selection; covered by 81 and 255 and in scenario form by 217/44."
+ },
+ {
+  "id": 585,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Duplicate of 532 (project .mcp.json vs user ~/.claude.json) with a stem lifted out of its scenario; 283/103 also cover scoping."
+ },
+ {
+  "id": 586,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Duplicate of 98/559 (errorCategory/isRetryable structured errors) with absurd distractors (return null, fabricate a result)."
+ },
+ {
+  "id": 587,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away with absolute distractors and only a weak tie to any task statement (plain text vs JSON tool results is not a guide bullet)."
+ },
+ {
+  "id": 588,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Definitional give-away on lost-in-the-middle; covered by 355 and in scenario form by 38 (key findings first plus section headers)."
+ },
+ {
+  "id": 589,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away with fabricated distractors; unreliability of self-reported confidence for escalation is covered by 45 and 517 (and sample Q3)."
+ },
+ {
+  "id": 590,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Definitional give-away on provenance; claim-source mapping preservation is tested in scenario form by 457 and 463."
+ },
+ {
+  "id": 591,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "Give-away on progressive summarization risk; covered in scenario form by 47 and 220 (case facts block)."
+ },
+ {
+  "id": 592,
+  "action": "unchanged"
+ },
+ {
+  "id": 593,
+  "action": "removed",
+  "stage": "fix",
+  "reason": "After fixing the 'similarly-named' premise it becomes a duplicate of 217 and 44 (expand get_customer/lookup_order descriptions, sample Q2)."
+ },
+ {
+  "id": 594,
+  "action": "unchanged"
+ },
+ {
+  "id": 595,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-01)"
+ },
+ {
+  "id": 596,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-02)"
+ },
+ {
+  "id": 597,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-03)"
+ },
+ {
+  "id": 598,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-04)"
+ },
+ {
+  "id": 599,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of 208 (same item set): named session, overnight merge rewrote most of the analyzed files, key 'start new session with structured summary and re-read', distractors resume / resume+compact / fork in both. 444 is a third variant of the same lesson but its two-approaches twist makes fork a meaningful distractor, so keep 208 and 444 and drop 599.",
+  "previously": "added"
+ },
+ {
+  "id": 600,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-06)"
+ },
+ {
+  "id": 601,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-07)"
+ },
+ {
+  "id": 602,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-08)"
+ },
+ {
+  "id": 603,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-09)"
+ },
+ {
+  "id": 604,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-10)"
+ },
+ {
+  "id": 605,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-11)"
+ },
+ {
+  "id": 606,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-12)"
+ },
+ {
+  "id": 607,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-13)"
+ },
+ {
+  "id": 608,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-14)"
+ },
+ {
+  "id": 609,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD1-15)"
+ },
+ {
+  "id": 610,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-01)"
+ },
+ {
+  "id": 611,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-02)"
+ },
+ {
+  "id": 612,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-03)"
+ },
+ {
+  "id": 613,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-04)"
+ },
+ {
+  "id": 614,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-05)"
+ },
+ {
+  "id": 615,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-06)"
+ },
+ {
+  "id": 616,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-07)"
+ },
+ {
+  "id": 617,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-08)"
+ },
+ {
+  "id": 618,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-09)"
+ },
+ {
+  "id": 619,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-10)"
+ },
+ {
+  "id": 620,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of #154 (also in this set: plan mode used to investigate a ~45-48 file library migration, plan approved, next step = exit plan mode and implement with direct execution). Same situation, same lesson, same distractor pattern.",
+  "previously": "added"
+ },
+ {
+  "id": 621,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-12)"
+ },
+ {
+  "id": 622,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-13)"
+ },
+ {
+  "id": 623,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-14)"
+ },
+ {
+  "id": 624,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-15)"
+ },
+ {
+  "id": 625,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-16)"
+ },
+ {
+  "id": 626,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-17)"
+ },
+ {
+  "id": 627,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-18)"
+ },
+ {
+  "id": 628,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-19)"
+ },
+ {
+  "id": 629,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-20)"
+ },
+ {
+  "id": 630,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-21)"
+ },
+ {
+  "id": 631,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-22)"
+ },
+ {
+  "id": 632,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD23-23)"
+ },
+ {
+  "id": 633,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-01)"
+ },
+ {
+  "id": 634,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-02)"
+ },
+ {
+  "id": 635,
+  "action": "removed",
+  "stage": "verify",
+  "reason": "Near-duplicate of #132 (also in this set: TS4.1/S5, noisy review categories eroding trust in accurate security findings -> temporarily disable the noisy categories while improving their prompts). The lesson is also in #185 and #651.",
+  "previously": "added"
+ },
+ {
+  "id": 636,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-04)"
+ },
+ {
+  "id": 637,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-05)"
+ },
+ {
+  "id": 638,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-06)"
+ },
+ {
+  "id": 639,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-07)"
+ },
+ {
+  "id": 640,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-08)"
+ },
+ {
+  "id": 641,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-09)"
+ },
+ {
+  "id": 642,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-10)"
+ },
+ {
+  "id": 643,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-11)"
+ },
+ {
+  "id": 644,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-12)"
+ },
+ {
+  "id": 645,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-13)"
+ },
+ {
+  "id": 646,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-14)"
+ },
+ {
+  "id": 647,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-15)"
+ },
+ {
+  "id": 648,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-16)"
+ },
+ {
+  "id": 649,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-17)"
+ },
+ {
+  "id": 650,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-18)"
+ },
+ {
+  "id": 651,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-19)"
+ },
+ {
+  "id": 652,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-20)"
+ },
+ {
+  "id": 653,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-21)"
+ },
+ {
+  "id": 654,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-22)"
+ },
+ {
+  "id": 655,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-23)"
+ },
+ {
+  "id": 656,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-24)"
+ },
+ {
+  "id": 657,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-25)"
+ },
+ {
+  "id": 658,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-26)"
+ },
+ {
+  "id": 659,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-27)"
+ },
+ {
+  "id": 660,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-28)"
+ },
+ {
+  "id": 661,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-29)"
+ },
+ {
+  "id": 662,
+  "action": "added",
+  "stage": "author",
+  "reason": "new item (newD45-30)"
+ }
+]

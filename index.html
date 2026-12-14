@@ -146,7 +146,40 @@
     font-size: 17px;
     line-height: 1.6;
     margin-bottom: 24px;
+    white-space: pre-line;
   }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 4px;
+  }
+  .scenario-chip {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .select-hint {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--yellow);
+    margin: -12px 0 16px;
+  }
+  .option-label input[type=checkbox] { margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .option-label.correct.missed { border-color: var(--yellow) !important; border-style: dashed !important; }
+  .domain-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .domain-table th, .domain-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  .domain-table th { color: var(--text-dim); font-weight: 500; }
+  .domain-table td.num { text-align: right; white-space: nowrap; }
+  .domain-bar { height: 6px; background: var(--surface2); border-radius: 99px; overflow: hidden; min-width: 80px; }
+  .domain-bar > div { height: 100%; background: var(--accent); }
+  .result-meta { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
   .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
   .option-label {
     display: flex;
@@ -232,15 +265,36 @@
 <body>
 
 <div id="disclaimer">
-  <p>⚠️ <strong>Disclaimer:</strong> This is an unofficial practice quiz. Questions may not reflect the actual CCA Foundations exam. Use for study purposes only.</p>
+  <p>⚠️ <strong>Disclaimer:</strong> This is an unofficial practice quiz, written against the public CCAR-F Exam Guide (v1.1, November 2026). Questions are not taken from the real exam. Use for study purposes only.</p>
   <button onclick="dismissDisclaimer()">Dismiss</button>
 </div>
 
 <div id="app"></div>
 
 <script>
-const STORAGE_KEY = 'ccaf_quiz_state';
+// Bump the version whenever the question bank changes shape, so stale saved sessions are discarded.
+const STORAGE_KEY = 'ccaf_quiz_state_v2';
 const QUIZ_SIZE = 60;
+const RESULTS_PAGE = 20;
+
+// Exam Guide v1.1 blueprint (unchanged since v1.0).
+const DOMAINS = {
+  1: { name: 'Agentic Architecture & Orchestration', weight: 0.27 },
+  2: { name: 'Tool Design & MCP Integration', weight: 0.18 },
+  3: { name: 'Claude Code Configuration & Workflows', weight: 0.20 },
+  4: { name: 'Prompt Engineering & Structured Output', weight: 0.20 },
+  5: { name: 'Context Management & Reliability', weight: 0.15 },
+};
+const SCENARIOS = {
+  1: 'Customer Support Resolution Agent',
+  2: 'Code Generation with Claude Code',
+  3: 'Multi-Agent Research System',
+  4: 'Developer Productivity with Claude',
+  5: 'Claude Code for Continuous Integration',
+  6: 'Structured Data Extraction',
+};
+
+const QUESTION_BY_ID = new Map(QUESTIONS.map(q => [q.id, q]));
 
 // --- Disclaimer ---
 (function() {
@@ -255,13 +309,23 @@ function dismissDisclaimer() {
 }
 
 // --- State ---
+// state.answers[id] and question.correctAnswers hold ORIGINAL option letters.
+// state.order[id] maps display position -> original option index (options are shuffled per quiz).
 let state = null;
+
+function isValidState(s) {
+  return s && Array.isArray(s.questionIds) && s.questionIds.every(id => QUESTION_BY_ID.has(id) && s.order && Array.isArray(s.order[id]));
+}
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch(e) {}
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (isValidState(s)) return s;
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch (e) {}
   return null;
 }
 
@@ -274,7 +338,7 @@ function clearState() {
   state = null;
 }
 
-// --- Fisher-Yates shuffle ---
+// --- Helpers ---
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -284,47 +348,90 @@ function shuffle(arr) {
   return a;
 }
 
-function pickQuestions(excludeIds, count) {
-  const pool = QUESTIONS.filter(q => !excludeIds.has(q.id));
-  const picked = shuffle(pool).slice(0, count);
-  return picked.map(q => q.id);
+function letterToIndex(letter) { return letter.charCodeAt(0) - 65; }
+function indexToLetter(i) { return String.fromCharCode(65 + i); }
+function getQuestion(id) { return QUESTION_BY_ID.get(id); }
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-// --- Letter to index ---
-function letterToIndex(letter) {
-  return letter.charCodeAt(0) - 65; // A=0, B=1, C=2, D=3
+// Escape, then render `inline code`.
+function fmt(str) {
+  return escHtml(str).replace(/`([^`\n]+)`/g, '<code>$1</code>');
 }
 
-function indexToLetter(i) {
-  return String.fromCharCode(65 + i);
+// Original letter -> letter shown to the user for this quiz.
+function displayLetter(id, origLetter) {
+  return indexToLetter(state.order[id].indexOf(letterToIndex(origLetter)));
 }
 
-function getQuestion(id) {
-  return QUESTIONS.find(q => q.id === id);
+// Explanations reference options as {A}..{E} (original letters); show them as display letters.
+function fmtExplanation(id, text) {
+  return fmt(text.replace(/\{([A-E])\}/g, (_, l) => displayLetter(id, l)));
+}
+
+function answersOf(id) { return state.answers[id] || []; }
+
+function isCorrect(id) {
+  const q = getQuestion(id);
+  const a = answersOf(id);
+  return a.length === q.correctAnswers.length && q.correctAnswers.every(l => a.includes(l));
+}
+
+function displayAnswerList(id, letters) {
+  return letters.map(l => displayLetter(id, l)).sort().join(', ');
+}
+
+// --- Question selection ---
+// Draw `count` questions weighted by the exam blueprint domain weights.
+function pickWeighted(excludeIds, count) {
+  const pools = {};
+  for (const d of Object.keys(DOMAINS)) pools[d] = shuffle(QUESTIONS.filter(q => String(q.domain) === d && !excludeIds.has(q.id)));
+  const picked = [];
+  // Largest-remainder apportionment of `count` across domains.
+  const raw = Object.keys(DOMAINS).map(d => ({ d, exact: DOMAINS[d].weight * count }));
+  raw.forEach(r => { r.n = Math.floor(r.exact); });
+  let left = count - raw.reduce((s, r) => s + r.n, 0);
+  raw.slice().sort((a, b) => (b.exact - b.n) - (a.exact - a.n)).forEach(r => { if (left > 0) { r.n++; left--; } });
+  for (const r of raw) picked.push(...pools[r.d].splice(0, r.n));
+  // Top up from whatever remains if a domain pool ran short.
+  if (picked.length < count) {
+    const rest = shuffle(Object.values(pools).flat());
+    picked.push(...rest.slice(0, count - picked.length));
+  }
+  return shuffle(picked).map(q => q.id);
+}
+
+function addQuestions(ids) {
+  for (const id of ids) {
+    state.questionIds.push(id);
+    state.usedIds.push(id);
+    state.order[id] = shuffle(getQuestion(id).options.map((_, i) => i));
+  }
 }
 
 // --- Render ---
 function render() {
   const app = document.getElementById('app');
-  if (!state || state.screen === 'start') {
-    app.innerHTML = renderStart();
-  } else if (state.screen === 'question') {
-    app.innerHTML = renderQuestion();
-  } else if (state.screen === 'summary') {
-    app.innerHTML = renderSummary();
-  } else if (state.screen === 'results') {
-    app.innerHTML = renderResults();
-  }
-  attachHandlers();
+  if (!state || state.screen === 'start') app.innerHTML = renderStart();
+  else if (state.screen === 'question') app.innerHTML = renderQuestion();
+  else if (state.screen === 'summary') app.innerHTML = renderSummary();
+  else if (state.screen === 'results') app.innerHTML = renderResults();
 }
 
 // --- Start screen ---
 function renderStart() {
   const saved = loadState();
   const hasSave = saved && saved.screen !== 'start';
+  const multiCount = QUESTIONS.filter(q => q.type === 'multi').length;
   const resumeHtml = hasSave ? `
     <div class="resume-box">
-      <p>You have a saved quiz (${saved.mode} mode, Q${(saved.currentIndex||0)+1}/${saved.questionIds.length}). Resume or start fresh?</p>
+      <p>You have a saved quiz (${saved.mode === 'immediate' ? 'Immediate Feedback' : 'Review at End'}, Q${(saved.currentIndex || 0) + 1}/${saved.questionIds.length}). Resume or start fresh?</p>
       <div class="resume-actions">
         <button class="btn btn-primary" onclick="resumeQuiz()">Resume</button>
         <button class="btn btn-secondary" onclick="newQuiz()">New Quiz</button>
@@ -334,17 +441,21 @@ function renderStart() {
 
   return `
     <h1>CCA Foundations Quiz</h1>
-    <p class="subtitle" style="color:var(--text-dim);margin-bottom:24px;">Practice with 60 randomly selected questions from a bank of ${QUESTIONS.length}.</p>
+    <p class="subtitle" style="color:var(--text-dim);margin-bottom:24px;">
+      ${QUIZ_SIZE} questions drawn from a bank of ${QUESTIONS.length}, weighted to the exam blueprint
+      (Agentic 27% · Tools &amp; MCP 18% · Claude Code 20% · Prompting &amp; Structured Output 20% · Context &amp; Reliability 15%).
+      Includes ${multiCount} multiple-response items. Answer options are shuffled every quiz.
+    </p>
     ${resumeHtml}
     ${hasSave ? '' : `
     <div class="mode-cards">
-      <div class="mode-card selected" id="mode-immediate" onclick="selectMode('immediate')">
+      <div class="mode-card ${selectedMode === 'immediate' ? 'selected' : ''}" id="mode-immediate" onclick="selectMode('immediate')">
         <h3>Immediate Feedback</h3>
-        <p>See correct answer and explanation after each question.</p>
+        <p>See the correct answer and explanation after each question.</p>
       </div>
-      <div class="mode-card" id="mode-later" onclick="selectMode('later')">
+      <div class="mode-card ${selectedMode === 'later' ? 'selected' : ''}" id="mode-later" onclick="selectMode('later')">
         <h3>Review at End</h3>
-        <p>Answer all 60 questions, then see results on a summary screen.</p>
+        <p>Answer all ${QUIZ_SIZE} questions, then see results with a per-domain breakdown.</p>
       </div>
     </div>
     <div class="start-actions">
@@ -373,18 +484,18 @@ function newQuiz() {
 }
 
 function startQuiz() {
-  const ids = pickQuestions(new Set(), QUIZ_SIZE);
   state = {
     screen: 'question',
     mode: selectedMode,
-    questionIds: ids,
-    usedIds: ids.slice(),
+    questionIds: [],
+    usedIds: [],
+    order: {},
     currentIndex: 0,
     answers: {},
     locked: {},
-    submitted: false,
     resultsOffset: 0,
   };
+  addQuestions(pickWeighted(new Set(), QUIZ_SIZE));
   saveState();
   render();
 }
@@ -395,64 +506,69 @@ function renderQuestion() {
   const id = state.questionIds[idx];
   const q = getQuestion(id);
   const total = state.questionIds.length;
-  const userAnswer = state.answers[id];
+  const selected = answersOf(id);
   const isImmediate = state.mode === 'immediate';
-  const isAnswered = userAnswer !== undefined;
-  const isLocked = isImmediate && !!(state.locked?.[id]);
-
+  const isMulti = q.correctAnswers.length > 1;
+  const need = q.correctAnswers.length;
+  const isLocked = isImmediate && !!state.locked[id];
   const pct = Math.round(((idx + 1) / total) * 100);
   const remaining = QUESTIONS.length - state.usedIds.length;
 
-  let optionsHtml = q.options.map((opt, i) => {
-    const letter = indexToLetter(i);
-    const correctLetter = q.correctAnswer;
+  const optionsHtml = state.order[id].map((origIdx, displayIdx) => {
+    const orig = indexToLetter(origIdx);
+    const shown = indexToLetter(displayIdx);
+    const isSel = selected.includes(orig);
+    const isAns = q.correctAnswers.includes(orig);
     let cls = 'option-label';
     if (isLocked) {
       cls += ' locked';
-      if (letter === correctLetter) cls += ' correct';
-      else if (letter === userAnswer) cls += ' incorrect';
+      if (isAns && isSel) cls += ' correct';
+      else if (isAns) cls += ' correct missed';
+      else if (isSel) cls += ' incorrect';
     }
-    const checked = userAnswer === letter ? 'checked' : '';
-    const disabled = isLocked ? 'disabled' : '';
+    const type = isMulti ? 'checkbox' : 'radio';
     return `
       <label class="${cls}">
-        <input type="radio" name="option" value="${letter}" ${checked} ${disabled} onchange="selectAnswer('${letter}')">
-        <span class="option-letter">${letter}</span>
-        <span>${escHtml(opt)}</span>
+        <input type="${type}" name="option" value="${orig}" ${isSel ? 'checked' : ''} ${isLocked ? 'disabled' : ''} onchange="selectAnswer('${orig}')">
+        <span class="option-letter">${shown}</span>
+        <span>${fmt(q.options[origIdx])}</span>
       </label>
     `;
   }).join('');
 
+  const scenarioHtml = q.scenario ? `<div class="scenario-chip">Scenario: ${escHtml(SCENARIOS[q.scenario])}</div>` : '';
+  const hintHtml = isMulti ? `<div class="select-hint">Select ${need}. ${selected.length}/${need} selected.</div>` : '';
+
   let explanationHtml = '';
-  if (isImmediate && isLocked && q.explanation) {
-    explanationHtml = `<div class="explanation visible">${escHtml(q.explanation)}</div>`;
+  if (isLocked && q.explanation) {
+    const verdict = isCorrect(id) ? '<strong style="color:var(--green)">Correct.</strong> ' : `<strong style="color:var(--red)">Incorrect.</strong> Correct: ${displayAnswerList(id, q.correctAnswers)}. `;
+    explanationHtml = `<div class="explanation visible">${verdict}${fmtExplanation(id, q.explanation)}</div>`;
   }
 
-  const submitBtn = isImmediate ? `<button class="btn btn-primary" onclick="submitAnswer()" ${!isAnswered || isLocked ? 'disabled' : ''}>Submit Answer</button>` : '';
-
+  const ready = selected.length === need;
+  const submitBtn = isImmediate ? `<button class="btn btn-primary" onclick="submitAnswer()" ${!ready || isLocked ? 'disabled' : ''}>Submit Answer</button>` : '';
   const prevDisabled = idx === 0 ? 'disabled' : '';
-  const isLast = idx === total - 1;
-  const nextLabel = isLast ? 'Review Answers' : 'Next';
+  const nextLabel = idx === total - 1 ? 'Review Answers' : 'Next';
   const nextDisabled = (isImmediate && !isLocked) ? 'disabled' : '';
-
-  const loadMoreDisabled = remaining === 0 ? 'disabled' : '';
   const loadMoreLabel = remaining > 0 ? `Load One More (${remaining} remaining)` : 'No more questions';
 
   return `
     <div class="progress-label">
       <span>Question ${idx + 1} / ${total}</span>
-      <span>${Object.keys(state.answers).length} answered</span>
+      <span>${Object.keys(state.answers).filter(k => state.answers[k].length).length} answered</span>
     </div>
     <div class="progress-bar-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
     <div class="card">
-      <p class="question-text">${escHtml(q.question)}</p>
+      ${scenarioHtml}
+      <p class="question-text">${fmt(q.question)}</p>
+      ${hintHtml}
       <div class="options">${optionsHtml}</div>
       ${explanationHtml}
       <div class="nav-actions">
         <button class="btn btn-secondary" onclick="prevQuestion()" ${prevDisabled}>← Prev</button>
         ${submitBtn}
         <button class="btn btn-primary" onclick="nextQuestion()" ${nextDisabled}>${nextLabel}</button>
-        <button class="btn btn-secondary" onclick="loadMore()" ${loadMoreDisabled} style="margin-left:auto">${loadMoreLabel}</button>
+        <button class="btn btn-secondary" onclick="loadMore()" ${remaining === 0 ? 'disabled' : ''} style="margin-left:auto">${loadMoreLabel}</button>
       </div>
     </div>
     <div style="margin-top:12px">
@@ -461,35 +577,37 @@ function renderQuestion() {
   `;
 }
 
-function selectAnswer(letter) {
+function selectAnswer(orig) {
   const id = state.questionIds[state.currentIndex];
-  if (state.locked?.[id]) return;
-  state.answers[id] = letter;
+  if (state.locked[id]) return;
+  const q = getQuestion(id);
+  const need = q.correctAnswers.length;
+  let cur = answersOf(id).slice();
+  if (need === 1) {
+    cur = [orig];
+  } else if (cur.includes(orig)) {
+    cur = cur.filter(l => l !== orig);
+  } else if (cur.length < need) {
+    cur.push(orig);
+  } // else: already at the limit; ignore (render() below restores the checkbox)
+  state.answers[id] = cur;
   saveState();
   render();
 }
 
 function submitAnswer() {
   const id = state.questionIds[state.currentIndex];
-  if (state.answers[id] === undefined) return;
-  if (!state.locked) state.locked = {};
+  if (answersOf(id).length !== getQuestion(id).correctAnswers.length) return;
   state.locked[id] = true;
   saveState();
   render();
 }
 
 function nextQuestion() {
-  const idx = state.currentIndex;
-  const total = state.questionIds.length;
-  if (idx < total - 1) {
-    state.currentIndex++;
-    saveState();
-    render();
-  } else {
-    state.screen = 'summary';
-    saveState();
-    render();
-  }
+  if (state.currentIndex < state.questionIds.length - 1) state.currentIndex++;
+  else state.screen = 'summary';
+  saveState();
+  render();
 }
 
 function prevQuestion() {
@@ -502,11 +620,9 @@ function prevQuestion() {
 
 function loadMore() {
   const used = new Set(state.usedIds);
-  if (used.size >= QUESTIONS.length) return;
-  const newIds = pickQuestions(used, 1);
-  if (newIds.length === 0) return;
-  state.questionIds.push(...newIds);
-  state.usedIds.push(...newIds);
+  const pool = QUESTIONS.filter(q => !used.has(q.id));
+  if (pool.length === 0) return;
+  addQuestions([pool[Math.floor(Math.random() * pool.length)].id]);
   saveState();
   render();
 }
@@ -519,29 +635,30 @@ function confirmReset() {
   }
 }
 
-// --- Summary screen (Later mode) ---
+// --- Summary screen ---
 function renderSummary() {
   const items = state.questionIds.map((id, i) => {
     const q = getQuestion(id);
-    const ans = state.answers[id];
-    const ansHtml = ans
-      ? `<span class="summary-ans">${ans}</span>`
+    const a = answersOf(id);
+    const complete = a.length === q.correctAnswers.length;
+    const ansHtml = a.length
+      ? `<span class="summary-ans ${complete ? '' : 'unanswered'}">${displayAnswerList(id, a)}</span>`
       : `<span class="summary-ans unanswered">—</span>`;
     return `
       <li class="summary-item" onclick="goToQuestion(${i})" style="cursor:pointer">
-        <span class="summary-qnum">Q${i+1}</span>
+        <span class="summary-qnum">Q${i + 1}</span>
         <span class="summary-qtext">${escHtml(q.question.substring(0, 80))}${q.question.length > 80 ? '…' : ''}</span>
         ${ansHtml}
       </li>
     `;
   }).join('');
 
-  const answered = Object.keys(state.answers).length;
+  const answered = state.questionIds.filter(id => answersOf(id).length === getQuestion(id).correctAnswers.length).length;
   const total = state.questionIds.length;
 
   return `
     <h2>Review Your Answers</h2>
-    <p style="color:var(--text-dim);font-size:14px;margin-bottom:16px">${answered}/${total} answered. Click a question to change your answer.</p>
+    <p style="color:var(--text-dim);font-size:14px;margin-bottom:16px">${answered}/${total} fully answered. Click a question to change your answer.</p>
     <div class="card" style="padding:8px 16px">
       <ul class="summary-list">${items}</ul>
     </div>
@@ -562,44 +679,55 @@ function goToQuestion(idx) {
 
 function submitAll() {
   state.screen = 'results';
-  state.submitted = true;
   state.resultsOffset = 0;
   saveState();
   render();
 }
 
 // --- Results screen ---
-const RESULTS_PAGE = 20;
+function renderDomainTable() {
+  const rows = Object.keys(DOMAINS).map(d => {
+    const ids = state.questionIds.filter(id => String(getQuestion(id).domain) === d);
+    if (!ids.length) return '';
+    const right = ids.filter(isCorrect).length;
+    const pct = Math.round((right / ids.length) * 100);
+    return `
+      <tr>
+        <td>D${d} ${escHtml(DOMAINS[d].name)}</td>
+        <td class="num">${right}/${ids.length}</td>
+        <td><div class="domain-bar"><div style="width:${pct}%"></div></div></td>
+        <td class="num">${pct}%</td>
+      </tr>`;
+  }).join('');
+  return `
+    <table class="domain-table">
+      <thead><tr><th>Domain</th><th class="num">Score</th><th></th><th class="num">%</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
 
 function renderResults() {
   const total = state.questionIds.length;
-  let score = 0;
-  state.questionIds.forEach(id => {
-    const q = getQuestion(id);
-    if (state.answers[id] === q.correctAnswer) score++;
-  });
-
+  const score = state.questionIds.filter(isCorrect).length;
   const pct = Math.round((score / total) * 100);
-  const offset = state.resultsOffset || 0;
-  const visible = state.questionIds.slice(0, offset + RESULTS_PAGE);
+  const visible = state.questionIds.slice(0, (state.resultsOffset || 0) + RESULTS_PAGE);
+
+  const optText = (id, letters) => letters.length
+    ? letters.map(l => `${displayLetter(id, l)}: ${fmt(getQuestion(id).options[letterToIndex(l)])}`).sort().join('<br>')
+    : '(not answered)';
 
   const items = visible.map((id, i) => {
     const q = getQuestion(id);
-    const userAns = state.answers[id];
-    const correct = q.correctAnswer;
-    const isRight = userAns === correct;
-    const userAnsText = userAns
-      ? `${userAns}: ${escHtml(q.options[letterToIndex(userAns)])}`
-      : '(not answered)';
-    const correctAnsText = `${correct}: ${escHtml(q.options[letterToIndex(correct)])}`;
+    const right = isCorrect(id);
     return `
       <li class="result-item">
-        <div class="result-qtext"><strong>Q${i+1}.</strong> ${escHtml(q.question)}</div>
+        <div class="result-meta">D${q.domain} · Task ${escHtml(q.taskStatement)}${q.scenario ? ' · ' + escHtml(SCENARIOS[q.scenario]) : ''}</div>
+        <div class="result-qtext"><strong>Q${i + 1}.</strong> ${fmt(q.question)}</div>
         <div class="result-answers">
-          <span><span class="result-ans-label">Your answer: </span><span class="result-user-ans ${isRight ? 'right' : 'wrong'}">${userAnsText}</span></span>
-          ${!isRight ? `<span><span class="result-ans-label">Correct: </span><span class="result-correct-ans">${correctAnsText}</span></span>` : ''}
+          <span><span class="result-ans-label">Your answer: </span><span class="result-user-ans ${right ? 'right' : 'wrong'}">${optText(id, answersOf(id))}</span></span>
+          ${!right ? `<span><span class="result-ans-label">Correct: </span><span class="result-correct-ans">${optText(id, q.correctAnswers)}</span></span>` : ''}
         </div>
-        ${q.explanation ? `<div class="result-explanation">${escHtml(q.explanation)}</div>` : ''}
+        ${q.explanation ? `<div class="result-explanation">${fmtExplanation(id, q.explanation)}</div>` : ''}
       </li>
     `;
   }).join('');
@@ -611,6 +739,8 @@ function renderResults() {
       <div class="score-big">${score}/${total}</div>
       <div class="score-sub">${pct}% correct</div>
     </div>
+    <h2>By Domain</h2>
+    <div class="card">${renderDomainTable()}</div>
     <h2>Question Breakdown</h2>
     <div class="card" style="padding:8px 16px">
       <ul class="results-list">${items}</ul>
@@ -626,19 +756,6 @@ function loadMoreResults() {
   state.resultsOffset = (state.resultsOffset || 0) + RESULTS_PAGE;
   saveState();
   render();
-}
-
-// --- Helpers ---
-function escHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function attachHandlers() {
-  // radio inputs rendered with onchange inline, nothing extra needed
 }
 
 // --- Boot ---
